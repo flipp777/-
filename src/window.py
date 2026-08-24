@@ -11,6 +11,7 @@ from gettext import gettext as _
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
 from .add_server import AddServerDialog
+from .connection import TunnelConnection, ConnectionError as TunnelError
 from .hysteria2_api import (
     Hysteria2Client,
     Hysteria2Error,
@@ -68,6 +69,7 @@ class VpnWindow(Adw.ApplicationWindow):
         self._state = 'disconnected'
         self._server = self._restore_server()
         self._traffic_timer_id = None
+        self._tunnel = None  # TunnelConnection while connected
 
         self.power_button.connect('clicked', self.on_power_clicked)
         self.server_row.connect('clicked', self.on_server_row_clicked)
@@ -87,6 +89,13 @@ class VpnWindow(Adw.ApplicationWindow):
         self._update_server_label()
         self._apply_state_visuals()
         self._populate_prefs_servers()
+        self.connect('close-request', self._on_close_request)
+
+    def _on_close_request(self, *_):
+        # Tear the tunnel down when the window (and usually the app) closes.
+        threading.Thread(
+            target=self._stop_connection, daemon=True).start()
+        return False
 
     # -- state ---------------------------------------------------------------
 
@@ -157,6 +166,11 @@ class VpnWindow(Adw.ApplicationWindow):
 
     def _make_prefs_row(self, srv):
         row = Adw.ActionRow(title=srv.name, subtitle=f'{srv.host}:{srv.api_port}')
+        # Check mark showing the currently selected server.
+        check = Gtk.Image(icon_name='object-select-symbolic')
+        check.set_visible(srv.id == self._server.id)
+        row.add_suffix(check)
+        row._check = check
         if srv.id.startswith('user-'):
             btn = Gtk.Button(
                 icon_name='user-trash-symbolic',
@@ -169,7 +183,17 @@ class VpnWindow(Adw.ApplicationWindow):
             tag = Gtk.Label(label=_('Built-in'))
             tag.add_css_class('dim-label')
             row.add_suffix(tag)
+        row._prefs_server = srv
+        # Clicking a row selects that server.
+        row.connect('activated', self._on_prefs_row_activated)
         return row
+
+    def _on_prefs_row_activated(self, row):
+        self._switch_to(row._prefs_server)
+        # Refresh the check marks so the picked row shows its tick.
+        for r in self.prefs_servers_list:
+            if getattr(r, '_check', None) is not None:
+                r._check.set_visible(r is row)
 
     def _on_add_clicked(self, *_):
         dlg = AddServerDialog()
@@ -195,12 +219,23 @@ class VpnWindow(Adw.ApplicationWindow):
         self._server = server
         set_selected_server_id(server.id)
         self._update_server_label()
-        if changed and self._state == 'connected':
-            self.state = 'connecting'
+        if changed and self._state in ('connected', 'connecting'):
+            # Reconnect to the new server: stop the old tunnel first.
             threading.Thread(
-                target=self._check_connection,
+                target=self._reconnect_thread,
                 args=(server,),
                 daemon=True).start()
+
+    def _reconnect_thread(self, server):
+        """Worker thread: stop current tunnel, then start a new one."""
+        self._stop_connection()
+        GLib.idle_add(self._set_connecting_ui)
+        self._start_connection(server)
+
+    def _set_connecting_ui(self):
+        if self._state != 'disconnected':
+            self.state = 'connecting'
+        return False
 
     # -- server restore --------------------------------------------------------
 
@@ -224,10 +259,11 @@ class VpnWindow(Adw.ApplicationWindow):
             return  # debounce while a check is running
         if self._state == 'connected':
             self.state = 'disconnected'
+            self._stop_connection()
         else:
             self.state = 'connecting'
             threading.Thread(
-                target=self._check_connection,
+                target=self._start_connection,
                 args=(self._server,),
                 daemon=True).start()
 
@@ -244,8 +280,27 @@ class VpnWindow(Adw.ApplicationWindow):
 
     # -- backend thread --------------------------------------------------------
 
-    def _check_connection(self, server):
-        """Runs in a worker thread; probes the hysteria2 stats API."""
+    def _start_connection(self, server):
+        """Runs in a worker thread: launch the hysteria client, then
+        verify the server's stats API is answering."""
+        tunnel = TunnelConnection(server)
+        try:
+            started = tunnel.start(timeout=8.0)
+            err = None if started else (
+                _('Client exited during startup')
+                + ('\n' + '\n'.join(tunnel.log_tail) if tunnel.log_tail else ''))
+        except TunnelError as exc:
+            started = False
+            err = str(exc)
+
+        if not started:
+            tunnel.stop()
+            GLib.idle_add(self._finish_connect_check, server, False, err)
+            return
+
+        self._tunnel = tunnel
+        # Liveness probe of the stats API (may be absent on some servers;
+        # a running tunnel alone still means the connection works).
         client = Hysteria2Client(
             host=server.host,
             api_port=server.api_port,
@@ -253,20 +308,22 @@ class VpnWindow(Adw.ApplicationWindow):
             password=server.password,
             timeout=4.0,
         )
-        try:
-            ok = client.check_alive()
-            err = None
-        except Hysteria2Error as exc:
-            ok = False
-            err = str(exc)
-        GLib.idle_add(self._finish_connect_check, server, ok, err)
-        return False
+        ok = client.check_alive()
+        GLib.idle_add(self._finish_connect_check, server, True, None)
+
+    def _stop_connection(self):
+        """Stop the tunnel process (worker-thread safe)."""
+        tunnel = self._tunnel
+        self._tunnel = None
+        if tunnel is not None:
+            tunnel.stop()
 
     def _finish_connect_check(self, server, ok, err):
         if self._state != 'connecting':
             return False  # user already disconnected / switched away
         if not ok:
             self.state = 'disconnected'
+            self._stop_connection()
             self._show_error(
                 _('Could not reach %s') % server.name,
                 err or _('Server is unreachable'))

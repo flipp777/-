@@ -24,6 +24,20 @@
     ],
     "modules" : [
         {
+            "name" : "hysteria",
+            "buildsystem" : "simple",
+            "build-commands" : [
+                "install -Dm755 hysteria-linux-amd64 /app/bin/hysteria"
+            ],
+            "sources" : [
+                {
+                    "type" : "file",
+                    "path" : "subprojects/hysteria/hysteria-linux-amd64",
+                    "dest-filename" : "hysteria-linux-amd64"
+                }
+            ]
+        },
+        {
             "name" : "vpn",
             "builddir" : true,
             "buildsystem" : "meson",

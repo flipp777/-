@@ -31,8 +31,12 @@ localedir = '@localedir@'
 
 sys.path.insert(1, pkgdatadir)
 signal.signal(signal.SIGINT, signal.SIG_DFL)
+# Bind on the C level (for GTK/libadwaita .ui templates) ...
 locale.bindtextdomain('vpn', localedir)
 locale.textdomain('vpn')
+# ... and on the Python level (for gettext calls in our modules).
+gettext.bindtextdomain('vpn', localedir)
+gettext.textdomain('vpn')
 gettext.install('vpn', localedir)
 
 if __name__ == '__main__':

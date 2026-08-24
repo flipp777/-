@@ -1,10 +1,11 @@
 [Desktop Entry]
-Name=vpn
+Name=VPN
+Comment=Connect to your Hysteria2 VPN servers
 Exec=vpn
 Icon=ru.dlos.Vpn
 Terminal=false
 Type=Application
-Categories=Utility;
-Keywords=GTK;
+Categories=Utility;Network;
+Keywords=VPN;Hysteria2;Network;Privacy;Proxy;
 StartupNotify=true
 DBusActivatable=true

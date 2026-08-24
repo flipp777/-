@@ -26,6 +26,7 @@ class AddServerDialog(Adw.PreferencesDialog):
     host_row = Gtk.Template.Child()
     username_row = Gtk.Template.Child()
     password_row = Gtk.Template.Child()
+    server_port_row = Gtk.Template.Child()
     port_row = Gtk.Template.Child()
 
     __gsignals__ = {
@@ -79,6 +80,7 @@ class AddServerDialog(Adw.PreferencesDialog):
             self.name_row.set_text(info['name'])
         self.host_row.set_text(info['host'])
         self.port_row.set_value(info['port'])
+        self.server_port_row.set_value(info['port'])
         self.password_row.set_text(info['password'])
         return info
 
@@ -95,6 +97,7 @@ class AddServerDialog(Adw.PreferencesDialog):
             password=self.password_row.get_text(),
             api_port=int(self.port_row.get_value()),
             socks_port=0,
+            server_port=int(self.server_port_row.get_value()),
         )
         save_user_server(server)
         self.emit('server-added', server)

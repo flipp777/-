@@ -14,9 +14,15 @@ class Server:
     host: str          # hostname or IP of the hysteria2 server
     api_port: int      # trafficStats API port
     username: str = ''
-    password: str = ''  # API secret (server.auth.user/pass)
-    socks_port: int = 0  # local SOCKS5 proxy port (0 = not proxied here)
+    password: str = ''  # API secret / hysteria2 auth password
+    socks_port: int = 0  # local SOCKS5 proxy port (0 = auto)
+    server_port: int = 443  # hysteria2 QUIC tunnel port
     flag: str = ''     # unused legacy field, kept for stored-data compatibility
+
+    @property
+    def tunnel_password(self):
+        """Password used by the hysteria2 tunnel itself."""
+        return self.password
 
     @property
     def label(self):

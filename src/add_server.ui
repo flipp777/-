@@ -59,6 +59,20 @@
               </object>
             </child>
             <child>
+              <object class="AdwSpinRow" id="server_port_row">
+                <property name="title" translatable="yes">Server port</property>
+                <property name="adjustment">
+                  <object class="GtkAdjustment">
+                    <property name="lower">1</property>
+                    <property name="upper">65535</property>
+                    <property name="value">443</property>
+                    <property name="step-increment">1</property>
+                    <property name="page-increment">10</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
               <object class="AdwSpinRow" id="port_row">
                 <property name="title" translatable="yes">API port</property>
                 <property name="adjustment">
