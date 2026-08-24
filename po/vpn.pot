@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: vpn\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 20:02+0300\n"
+"POT-Creation-Date: 2026-08-24 21:41+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -83,11 +83,21 @@ msgstr ""
 msgid "Last selected server id"
 msgstr ""
 
+#: data/ru.dlos.Vpn.gschema.xml:18
+msgid "Verbose connection logging"
+msgstr ""
+
+#: data/ru.dlos.Vpn.gschema.xml:19
+msgid ""
+"Log full hysteria client output (debug level) to a log file under the app "
+"config directory."
+msgstr ""
+
 #: src/main.py:64
 msgid "translator-credits"
 msgstr ""
 
-#: src/add_server.py:39 src/add_server.ui:6
+#: src/add_server.py:40 src/add_server.ui:6
 msgid "Add Server"
 msgstr ""
 
@@ -186,71 +196,99 @@ msgstr ""
 msgid "Choose a server"
 msgstr ""
 
-#: src/server_picker.py:43 src/window.py:180
+#: src/server_picker.py:43 src/window.py:192
 msgid "Remove server"
 msgstr ""
 
-#: src/window.py:51 src/window.ui:56
+#: src/window.py:57 src/window.ui:56
 msgid "Disconnected"
 msgstr ""
 
-#: src/window.py:52 src/window.ui:57
+#: src/window.py:58 src/window.ui:57
 msgid "Tap the button to connect to the VPN"
 msgstr ""
 
-#: src/window.py:57 src/window.py:140
+#: src/window.py:63 src/window.py:152
 msgid "Connecting…"
-msgstr ""
-
-#: src/window.py:58
-#, python-format
-msgid "Contacting %s"
-msgstr ""
-
-#: src/window.py:63
-msgid "Connected"
 msgstr ""
 
 #: src/window.py:64
 #, python-format
+msgid "Contacting %s"
+msgstr ""
+
+#: src/window.py:69
+msgid "Connected"
+msgstr ""
+
+#: src/window.py:70
+#, python-format
 msgid "Protected via %s"
 msgstr ""
 
-#: src/window.py:137
+#: src/window.py:149
 msgid "Tap to Disconnect"
 msgstr ""
 
-#: src/window.py:143
+#: src/window.py:155
 msgid "Tap to Connect"
 msgstr ""
 
-#: src/window.py:184
+#: src/window.py:196
 msgid "Built-in"
 msgstr ""
 
-#: src/window.py:193
+#: src/window.py:205
 msgid "Edit connection settings (JSON)"
 msgstr ""
 
-#: src/window.py:331
+#: src/window.py:227
+msgid "Verbose logging enabled"
+msgstr ""
+
+#: src/window.py:228
+#, python-format
+msgid ""
+"The log file will be filled on the next connection.\n"
+"Path: %s"
+msgstr ""
+
+#: src/window.py:404
+msgid ""
+"Authentication failed: wrong password, or this is not a Hysteria2 server."
+msgstr ""
+
+#: src/window.py:407
+msgid "Server did not respond. Check the address and port, or try again later."
+msgstr ""
+
+#: src/window.py:410
+msgid "TLS connection failed. Try enabling \"insecure\" in the server config."
+msgstr ""
+
+#: src/window.py:413
+msgid "Local proxy port is already in use by another application."
+msgstr ""
+
+#: src/window.py:416
 msgid "Client exited during startup"
 msgstr ""
 
-#: src/window.py:369
+#: src/window.py:425
 #, python-format
 msgid "Could not reach %s"
 msgstr ""
 
-#: src/window.py:370
+#: src/window.py:426
 msgid "Server is unreachable"
 msgstr ""
 
-#: src/window.py:412
+#: src/window.py:468
 #, python-brace-format
 msgid "Connected — ↓ {down} ↑ {up}"
 msgstr ""
 
-#: src/window.py:419
+#: src/window.py:475
 msgid "OK"
 msgstr ""
 
@@ -283,22 +321,42 @@ msgid "Automatically connect to the last server"
 msgstr ""
 
 #: src/window.ui:194
+msgid "Diagnostics"
+msgstr ""
+
+#: src/window.ui:207
+msgid "Verbose logging"
+msgstr ""
+
+#: src/window.ui:208
+msgid "Log full connection details to a file. Applies to new connections"
+msgstr ""
+
+#: src/window.ui:214
+msgid "Open connection log"
+msgstr ""
+
+#: src/window.ui:221
+msgid "Open the log file"
+msgstr ""
+
+#: src/window.ui:232
 msgid "Servers"
 msgstr ""
 
-#: src/window.ui:216
+#: src/window.ui:254
 msgid "_Add Server…"
 msgstr ""
 
-#: src/window.ui:239
+#: src/window.ui:277
 msgid "_Settings"
 msgstr ""
 
-#: src/window.ui:243
+#: src/window.ui:281
 msgid "_Keyboard Shortcuts"
 msgstr ""
 
-#: src/window.ui:247
+#: src/window.ui:285
 msgid "_About VPN"
 msgstr ""
 

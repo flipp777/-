@@ -4,6 +4,7 @@
 #
 # SPDX-License-Identifier: GPL-3.0-or-later
 
+import os
 import threading
 
 from gettext import gettext as _
@@ -24,6 +25,8 @@ from .servers import (
     remove_user_server,
     get_selected_server_id,
     set_selected_server_id,
+    get_verbose_logging,
+    set_verbose_logging,
 )
 
 
@@ -42,6 +45,9 @@ class VpnWindow(Adw.ApplicationWindow):
     prefs_servers_list = Gtk.Template.Child()
     add_server_button = Gtk.Template.Child()
     auto_connect_row = Gtk.Template.Child()
+    verbose_logging_row = Gtk.Template.Child()
+    open_log_row = Gtk.Template.Child()
+    open_log_button = Gtk.Template.Child()
 
     # per-state: power style class, status icon, status title, pill label+class
     STATES = {
@@ -75,6 +81,12 @@ class VpnWindow(Adw.ApplicationWindow):
         self.power_button.connect('clicked', self.on_power_clicked)
         self.server_row.connect('clicked', self.on_server_row_clicked)
         self.add_server_button.connect('clicked', self._on_add_clicked)
+
+        # Diagnostics: verbose logging switch + open log button.
+        self.verbose_logging_row.set_active(get_verbose_logging())
+        self.verbose_logging_row.connect(
+            'notify::active', self._on_verbose_logging_toggled)
+        self.open_log_button.connect('clicked', self._on_open_log_clicked)
 
         # in-window settings action (menu -> Settings)
         action = Gio.SimpleAction.new('open-settings', None)
@@ -207,6 +219,30 @@ class VpnWindow(Adw.ApplicationWindow):
     def _on_edit_config_clicked(self, _btn, srv):
         self.open_server_config(srv)
 
+    def _on_verbose_logging_toggled(self, row, _pspec):
+        set_verbose_logging(row.get_active())
+        if row.get_active():
+            from .connection import get_log_path
+            self._show_error(
+                _('Verbose logging enabled'),
+                _('The log file will be filled on the next connection.\n'
+                  'Path: %s') % get_log_path())
+
+    def _on_open_log_clicked(self, *_):
+        import subprocess
+        from .connection import get_log_path
+        path = get_log_path()
+        # Make sure the file exists so opening it never fails.
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        open(path, 'a').close()
+        try:
+            subprocess.Popen(
+                ['xdg-open', path],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL)
+        except OSError:
+            pass
+
     def open_server_config(self, server):
         """Open the JSON config editor for `server`."""
         deletable = server.id.startswith('user-')
@@ -327,9 +363,7 @@ class VpnWindow(Adw.ApplicationWindow):
         tunnel = TunnelConnection(server)
         try:
             started = tunnel.start(timeout=8.0)
-            err = None if started else (
-                _('Client exited during startup')
-                + ('\n' + '\n'.join(tunnel.log_tail) if tunnel.log_tail else ''))
+            err = None if started else self._describe_startup_failure(tunnel)
         except TunnelError as exc:
             started = False
             err = str(exc)
@@ -358,6 +392,28 @@ class VpnWindow(Adw.ApplicationWindow):
         self._tunnel = None
         if tunnel is not None:
             tunnel.stop()
+
+    @staticmethod
+    def _describe_startup_failure(tunnel) -> str:
+        """Translate the client's log into a human-readable reason."""
+        log = '\n'.join(tunnel.log_tail)
+        lowered = log.lower()
+        if 'authentication error' in lowered or 'status code: 404' in lowered \
+                or 'status code: 401' in lowered \
+                or 'status code: 403' in lowered:
+            return _('Authentication failed: wrong password, or this is '
+                     'not a Hysteria2 server.')
+        if 'no recent network activity' in lowered or 'timeout' in lowered:
+            return _('Server did not respond. Check the address and port, '
+                     'or try again later.')
+        if 'tls' in lowered and ('handshake' in lowered or 'certificate' in lowered):
+            return _('TLS connection failed. Try enabling "insecure" in '
+                     'the server config.')
+        if 'bind' in lowered or 'address already in use' in lowered:
+            return _('Local proxy port is already in use by another '
+                     'application.')
+        detail = ('\n' + '\n'.join(tunnel.log_tail)) if tunnel.log_tail else ''
+        return _('Client exited during startup') + detail
 
     def _finish_connect_check(self, server, ok, err):
         if self._state != 'connecting':

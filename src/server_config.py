@@ -38,13 +38,23 @@ def generate_default_config(server: Server) -> dict:
     socks_port = int(server.socks_port) if server.socks_port else 1080
     host = server.host
     port = int(server.server_port) if server.server_port else 443
-    return {
+    sni = server.sni or host
+    tls: dict = {'sni': sni}
+    if server.insecure:
+        tls['insecure'] = True
+    cfg = {
         'server': f'{host}:{port}',
         'auth': server.tunnel_password,
         'socks5': {'listen': f'127.0.0.1:{socks_port}'},
         'http': {'listen': f'127.0.0.1:{socks_port + 1}'},
-        'tls': {'sni': host},
+        'tls': tls,
     }
+    if server.obfs and server.obfs.lower() == 'salamander':
+        cfg['obfs'] = {
+            'type': 'salamander',
+            'salamander': {'password': server.obfs_password},
+        }
+    return cfg
 
 
 def load_server_config(server: Server) -> dict:

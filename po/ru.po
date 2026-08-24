@@ -323,3 +323,63 @@ msgstr "Показать комбинации клавиш"
 msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Выход"
+
+#: src/window.py
+msgid "Authentication failed: wrong password, or this is not a Hysteria2 server."
+msgstr "Ошибка аутентификации: неверный пароль или это не сервер Hysteria2."
+
+#: src/window.py
+msgid "Server did not respond. Check the address and port, or try again later."
+msgstr "Сервер не отвечает. Проверьте адрес и порт или повторите позже."
+
+#: src/window.py
+msgid "TLS connection failed. Try enabling \"insecure\" in the server config."
+msgstr "Ошибка TLS. Попробуйте включить «insecure» в конфигурации сервера."
+
+#: src/window.py
+msgid "Local proxy port is already in use by another application."
+msgstr "Локальный порт прокси уже занят другим приложением."
+
+#: src/window.py src/window.ui src/connection.py
+msgid "Verbose connection logging"
+msgstr "Подробное журналирование подключения"
+
+#: src/window.py src/window.ui src/connection.py
+msgid ""
+"Log full hysteria client output (debug level) to a\n"
+"				log file under the app config directory."
+msgstr ""
+"Записывать полный вывод клиента hysteria (уровень debug)\n"
+"				в файл журнала в каталоге конфигурации приложения."
+
+#: src/window.py src/window.ui src/connection.py
+msgid "Diagnostics"
+msgstr "Диагностика"
+
+#: src/window.py src/window.ui src/connection.py
+msgid "Verbose logging"
+msgstr "Подробный журнал"
+
+#: src/window.py src/window.ui src/connection.py
+msgid "Log full connection details to a file. Applies to new connections"
+msgstr "Записывать подробности подключения в файл. Применяется к новым подключениям"
+
+#: src/window.py src/window.ui src/connection.py
+msgid "Open connection log"
+msgstr "Открыть журнал подключений"
+
+#: src/window.py src/window.ui src/connection.py
+msgid "Open the log file"
+msgstr "Открыть файл журнала"
+
+#: src/window.py src/window.ui src/connection.py
+msgid "Verbose logging enabled"
+msgstr "Подробный журнал включён"
+
+#: src/window.py src/window.ui src/connection.py
+msgid ""
+"The log file will be filled on the next connection.\n"
+"Path: %s"
+msgstr ""
+"Файл журнала будет заполнен при следующем подключении.\n"
+"Путь: %s"

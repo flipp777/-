@@ -17,6 +17,10 @@ class Server:
     password: str = ''  # API secret / hysteria2 auth password
     socks_port: int = 0  # local SOCKS5 proxy port (0 = auto)
     server_port: int = 443  # hysteria2 QUIC tunnel port
+    sni: str = ''      # TLS SNI (empty = use host)
+    insecure: bool = False  # skip TLS verification
+    obfs: str = ''     # obfuscation mode ('' = none, 'salamander' = ...)
+    obfs_password: str = ''  # obfuscation password
     flag: str = ''     # unused legacy field, kept for stored-data compatibility
 
     @property

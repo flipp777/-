@@ -188,6 +188,44 @@
                               </object>
                             </child>
 
+                            <!-- Diagnostics section -->
+                            <child>
+                              <object class="GtkLabel">
+                                <property name="label" translatable="yes">Diagnostics</property>
+                                <property name="xalign">0</property>
+                                <property name="margin-start">6</property>
+                                <property name="margin-top">12</property>
+                                <style><class name="heading"/></style>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkListBox" id="diagnostics_card">
+                                <property name="selection-mode">none</property>
+                                <property name="css-classes">boxed-list</property>
+                                <child>
+                                  <object class="AdwSwitchRow" id="verbose_logging_row">
+                                    <property name="title" translatable="yes">Verbose logging</property>
+                                    <property name="subtitle" translatable="yes">Log full connection details to a file. Applies to new connections</property>
+                                    <property name="active">false</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwActionRow" id="open_log_row">
+                                    <property name="title" translatable="yes">Open connection log</property>
+                                    <property name="activatable-widget">open_log_button</property>
+                                    <child>
+                                      <object class="GtkButton" id="open_log_button">
+                                        <property name="icon-name">adw-external-link-symbolic</property>
+                                        <property name="valign">center</property>
+                                        <property name="css-classes">flat</property>
+                                        <property name="tooltip-text" translatable="yes">Open the log file</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+
                             <!-- Section label like GNOME Extensions app -->
                             <child>
                               <object class="GtkLabel" id="servers_section_label">

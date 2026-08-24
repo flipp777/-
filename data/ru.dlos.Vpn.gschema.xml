@@ -13,5 +13,13 @@
 			<default>''</default>
 			<summary>Last selected server id</summary>
 		</key>
+		<key name="verbose-logging" type="b">
+			<default>false</default>
+			<summary>Verbose connection logging</summary>
+			<description>
+				Log full hysteria client output (debug level) to a
+				log file under the app config directory.
+			</description>
+		</key>
 	</schema>
 </schemalist>

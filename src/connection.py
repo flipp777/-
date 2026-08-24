@@ -12,6 +12,7 @@ import json
 import os
 import shutil
 import subprocess
+from datetime import datetime
 
 from .hysteria2_api.models import Server
 from . import server_config
@@ -19,6 +20,52 @@ from . import server_config
 
 class ConnectionError(Exception):
     """Raised when the tunnel client cannot be started."""
+
+
+def get_log_path() -> str:
+    """Path of the verbose connection log file."""
+    base = os.environ.get('XDG_CONFIG_HOME') or os.path.expanduser(
+        '~/.config')
+    return os.path.join(base, 'vpn', 'connection.log')
+
+
+class _Logger:
+    """Appends client output to the log file when verbose mode is on."""
+
+    def __init__(self):
+        self._fh = None
+
+    @property
+    def active(self) -> bool:
+        from .servers import get_verbose_logging
+        return get_verbose_logging()
+
+    def open(self):
+        if not self.active:
+            return
+        path = get_log_path()
+        os.makedirs(os.path.dirname(path), exist_ok=True)
+        self._fh = open(path, 'a')
+        self.write(f'=== connection started at '
+                   f'{datetime.now().isoformat(timespec="seconds")} ===')
+
+    def write(self, text: str):
+        if self._fh is None:
+            return
+        try:
+            self._fh.write(text.rstrip('\n') + '\n')
+            self._fh.flush()
+        except OSError:
+            pass
+
+    def close(self):
+        if self._fh is not None:
+            try:
+                self.write('=== connection ended ===\n')
+                self._fh.close()
+            except OSError:
+                pass
+            self._fh = None
 
 
 def find_hysteria_binary():
@@ -42,6 +89,10 @@ def build_client_config(server: Server, socks_port: int) -> dict:
 
     https://v2.hysteria.network/docs/users/Client/
     """
+    sni = server.sni or server.host
+    tls: dict = {'sni': sni}
+    if server.insecure:
+        tls['insecure'] = True
     cfg = {
         'server': f'{server.host}:{server.server_port}',
         'auth': server.tunnel_password,
@@ -51,10 +102,15 @@ def build_client_config(server: Server, socks_port: int) -> dict:
         'http': {
             'listen': f'127.0.0.1:{socks_port + 1}',
         },
-        'tls': {
-            'sni': server.host,
-        },
+        'tls': tls,
     }
+    if server.obfs and server.obfs.lower() == 'salamander':
+        cfg['obfs'] = {
+            'type': 'salamander',
+            'salamander': {
+                'password': server.obfs_password,
+            },
+        }
     return cfg
 
 
@@ -66,6 +122,12 @@ class TunnelConnection:
         self._socks_port = int(socks_port)
         self._proc: subprocess.Popen | None = None
         self._log_tail: list[str] = []
+        self._logger = _Logger()
+        self._stderr_fh = None  # raw stderr capture when logging verbose
+
+    @property
+    def log_path(self) -> str:
+        return get_log_path()
 
     @property
     def server(self):
@@ -92,18 +154,45 @@ class TunnelConnection:
                 'hysteria client binary not found — install it or '
                 'bundle it in the Flatpak')
 
+        verbose = self._logger.active
+        self._logger.open()
         cfg_path = self._write_config()
         cmd = [binary, 'client', '-c', cfg_path, '--disable-update-check']
+        if verbose:
+            # Full debug output from the hysteria client.
+            cmd.append('-l')
+            cmd.append('debug')
+
+        if verbose:
+            # Capture stderr to the log file while the process runs.
+            self._logger.write(f'$ {" ".join(cmd)}')
+            self._stderr_fh = open(get_log_path(), 'a')
+            stderr_target = self._stderr_fh
+            stdout_target = self._stderr_fh
+        else:
+            stderr_target = subprocess.PIPE
+            stdout_target = subprocess.DEVNULL
+
         try:
             self._proc = subprocess.Popen(
                 cmd,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.PIPE,
+                stdout=stdout_target,
+                stderr=stderr_target,
                 text=True,
             )
         except OSError as exc:
+            self._close_log()
             raise ConnectionError(f'failed to launch {binary}: {exc}') from exc
         return self._wait_ready(timeout)
+
+    def _close_log(self):
+        try:
+            if self._stderr_fh is not None and not self._stderr_fh.closed:
+                self._stderr_fh.close()
+        except OSError:
+            pass
+        self._stderr_fh = None
+        self._logger.close()
 
     def _wait_ready(self, timeout: float) -> bool:
         """Wait until the process stays alive past startup.
@@ -139,6 +228,7 @@ class TunnelConnection:
         """Terminate the client process; safe to call repeatedly."""
         proc, self._proc = self._proc, None
         if proc is None:
+            self._close_log()
             return
         try:
             proc.terminate()
@@ -150,6 +240,7 @@ class TunnelConnection:
         except Exception:
             pass
         self._remove_config()
+        self._close_log()
 
     # -- config file ---------------------------------------------------------
 

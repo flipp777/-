@@ -35,6 +35,7 @@ class AddServerDialog(Adw.PreferencesDialog):
 
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
+        self._link_info = None  # params captured from a hysteria2:// link
         # "Add" action button at the bottom of the page (libadwaita style)
         add_btn = Gtk.Button(label=_('Add Server'))
         add_btn.add_css_class('suggested-action')
@@ -82,6 +83,9 @@ class AddServerDialog(Adw.PreferencesDialog):
         self.port_row.set_value(info['port'])
         self.server_port_row.set_value(info['port'])
         self.password_row.set_text(info['password'])
+        # Remember the link-only params (obfs / insecure / sni) so they are
+        # written into the server's JSON config when "Add" is pressed.
+        self._link_info = info
         return info
 
     # -- save ----------------------------------------------------------------
@@ -89,6 +93,7 @@ class AddServerDialog(Adw.PreferencesDialog):
     def _on_add_clicked(self, *_):
         if not self._validate():
             return
+        link = self._link_info or {}
         server = Server(
             id=f'user-{uuid.uuid4().hex[:8]}',
             name=self.name_row.get_text().strip() or self.host_row.get_text().strip(),
@@ -98,6 +103,10 @@ class AddServerDialog(Adw.PreferencesDialog):
             api_port=int(self.port_row.get_value()),
             socks_port=0,
             server_port=int(self.server_port_row.get_value()),
+            sni=link.get('sni') or '',
+            insecure=bool(link.get('insecure')),
+            obfs=link.get('obfs') or '',
+            obfs_password=link.get('obfs_password') or '',
         )
         save_user_server(server)
         self.emit('server-added', server)
