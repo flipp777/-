@@ -1,0 +1,139 @@
+# German translations for vpn package.
+# Copyright (C) 2026 THE vpn'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the vpn package.
+# Automatically generated, 2026.
+#
+msgid ""
+msgstr ""
+"Project-Id-Version: vpn\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-24 13:50+0300\n"
+"PO-Revision-Date: 2026-08-24 13:45+0300\n"
+"Last-Translator: Automatically generated\n"
+"Language-Team: none\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: data/ru.dlos.Vpn.desktop.in:2
+msgid "vpn"
+msgstr "vpn"
+
+#: data/ru.dlos.Vpn.desktop.in:8
+msgid "GTK;"
+msgstr "GTK;"
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:7 src/window.ui:6 src/window.ui:17
+msgid "VPN"
+msgstr "VPN"
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:8
+msgid "Keep the summary shorter, between 10 and 35 characters"
+msgstr "Halte die Zusammenfassung kurz, zwischen 10 und 35 Zeichen"
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:10
+msgid "No description"
+msgstr "Keine Beschreibung"
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:14
+msgid "Developer name"
+msgstr "Entwicklername"
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:52 data/ru.dlos.Vpn.metainfo.xml.in:56
+msgid "A caption"
+msgstr "Eine Beschriftung"
+
+#. Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
+#: src/main.py:61
+msgid "translator-credits"
+msgstr "translator-credits"
+
+#: src/server_picker.ui:6
+msgid "Choose a server"
+msgstr "Server wählen"
+
+#: src/server_picker.ui:18
+msgid "Servers"
+msgstr "Server"
+
+#: src/window.py:37 src/window.ui:49
+msgid "Disconnected"
+msgstr "Getrennt"
+
+#: src/window.py:38 src/window.ui:50
+msgid "Tap the button to connect to the VPN"
+msgstr "Tippe auf den Knopf, um mit dem VPN zu verbinden"
+
+#: src/window.py:43 src/window.py:108
+msgid "Connecting…"
+msgstr "Verbinde…"
+
+#: src/window.py:44
+#, python-format
+msgid "Contacting %s"
+msgstr "Verbinde mit %s"
+
+#: src/window.py:49
+msgid "Connected"
+msgstr "Verbunden"
+
+#: src/window.py:50
+#, python-format
+msgid "Protected via %s"
+msgstr "Geschützt über %s"
+
+#: src/window.py:105
+msgid "Tap to Disconnect"
+msgstr "Tippen zum Trennen"
+
+#: src/window.py:111
+msgid "Tap to Connect"
+msgstr "Tippen zum Verbinden"
+
+#: src/window.py:181
+#, python-format
+msgid "Could not reach %s"
+msgstr "%s nicht erreichbar"
+
+#: src/window.py:182
+msgid "Server is unreachable"
+msgstr "Server ist nicht erreichbar"
+
+#: src/window.py:224
+#, python-brace-format
+msgid "Connected — ↓ {down} ↑ {up}"
+msgstr "Verbunden — ↓ {down} ↑ {up}"
+
+#: src/window.py:231
+msgid "OK"
+msgstr "OK"
+
+#: src/window.ui:24
+msgid "Main Menu"
+msgstr "Hauptmenü"
+
+#: src/window.ui:61
+msgid "Connect / Disconnect"
+msgstr "Verbinden / Trennen"
+
+#: src/window.ui:109
+msgid "Server"
+msgstr "Server"
+
+#: src/window.ui:116
+msgid "Aia, United States"
+msgstr "Aia, Vereinigte Staaten"
+
+#: src/window.ui:144
+msgid "_Preferences"
+msgstr "_Einstellungen"
+
+#: src/window.ui:148
+msgid "_Keyboard Shortcuts"
+msgstr "_Tastenkombinationen"
+
+#: src/window.ui:152
+msgid "_About VPN"
+msgstr "_Über VPN"

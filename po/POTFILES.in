@@ -1,0 +1,12 @@
+# List of source files containing translatable strings.
+# Please keep this file sorted alphabetically.
+data/ru.dlos.Vpn.desktop.in
+data/ru.dlos.Vpn.metainfo.xml.in
+data/ru.dlos.Vpn.gschema.xml
+src/main.py
+src/add_server.py
+src/add_server.ui
+src/link_parser.py
+src/server_picker.py
+src/window.py
+src/window.ui

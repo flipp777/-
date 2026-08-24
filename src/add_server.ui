@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="Adw" version="1.0"/>
+  <template class="AddServerDialog" parent="AdwPreferencesDialog">
+    <property name="title" translatable="yes">Add Server</property>
+    <property name="search-enabled">false</property>
+    <child>
+      <object class="AdwPreferencesPage">
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Import link</property>
+            <property name="description" translatable="yes">Paste a hysteria2:// link to fill the form</property>
+            <child>
+              <object class="AdwEntryRow" id="link_row">
+                <property name="title" translatable="yes">Server link (hysteria2://…)</property>
+                <property name="show-apply-button">false</property>
+                <signal name="changed" handler="on_link_changed"/>
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="import_button">
+                <property name="label" translatable="yes">_Fill from link</property>
+                <property name="use-underline">true</property>
+                <signal name="clicked" handler="on_import_clicked"/>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Connection</property>
+            <property name="description" translatable="yes">Hysteria2 server details</property>
+            <child>
+              <object class="AdwEntryRow" id="name_row">
+                <property name="title" translatable="yes">Name</property>
+                <property name="show-apply-button">false</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwEntryRow" id="host_row">
+                <property name="title" translatable="yes">Host or IP address</property>
+                <property name="input-purpose">url</property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="title" translatable="yes">Authentication</property>
+            <child>
+              <object class="AdwEntryRow" id="username_row">
+                <property name="title" translatable="yes">Username</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwPasswordEntryRow" id="password_row">
+                <property name="title" translatable="yes">Password / auth key</property>
+              </object>
+            </child>
+            <child>
+              <object class="AdwSpinRow" id="port_row">
+                <property name="title" translatable="yes">API port</property>
+                <property name="adjustment">
+                  <object class="GtkAdjustment">
+                    <property name="lower">1</property>
+                    <property name="upper">65535</property>
+                    <property name="value">9999</property>
+                    <property name="step-increment">1</property>
+                    <property name="page-increment">10</property>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </child>
+      </object>
+    </child>
+  </template>
+</interface>

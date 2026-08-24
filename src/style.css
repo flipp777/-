@@ -1,0 +1,99 @@
+/* Native GNOME / libadwaita styling.
+   Colors come from the system theme via named colors:
+   @accent_color, @accent_fg_color, @success_color, @warning_color,
+   @window_bg_color, @view_bg_color, @card_fg_color, @dim_label_opacity … */
+
+.main-window {
+  background-color: @window_bg_color;
+}
+
+/* Status page: compact, no huge title spacing */
+.adw-status-page.compact > GtkBox,
+.status-page.compact .title {
+  font-size: 22px;
+}
+
+/* ---- Power button ---------------------------------------------------- */
+
+.power-button {
+  border-radius: 9999px;
+  padding: 0;
+}
+
+/* Disconnected: neutral, accent on hover */
+.power-button.state-disconnected {
+  background: alpha(@accent_color, 0.12);
+  color: @accent_color;
+}
+
+.power-button.state-disconnected:hover {
+  background: alpha(@accent_color, 0.20);
+}
+
+.power-button.state-disconnected:active {
+  background: alpha(@accent_color, 0.28);
+}
+
+/* Connecting: warning */
+.power-button.state-connecting {
+  background: alpha(@warning_color, 0.15);
+  color: @warning_color;
+}
+
+.power-button.state-connecting:hover {
+  background: alpha(@warning_color, 0.24);
+}
+
+/* Connected: success */
+.power-button.state-connected {
+  background: @success_color;
+  color: @success_fg_color;
+}
+
+.power-button.state-connected:hover {
+  background: shade(@success_color, 1.1);
+}
+
+.power-button.state-connected:active {
+  background: shade(@success_color, 0.9);
+}
+
+/* ---- Status pill label ------------------------------------------------ */
+
+.pill-button {
+  font-weight: bold;
+}
+
+.pill-connect {
+  color: @accent_color;
+}
+
+.pill-disconnect {
+  color: @success_color;
+}
+
+.pill-connect.dim-label {
+  opacity: 1; /* keep accent visible */
+}
+
+/* ---- Server row (card look like libadwaita boxed lists) --------------- */
+
+.server-row {
+  background: @card_bg_color;
+  color: @card_fg_color;
+  border-radius: 12px;
+  padding: 0;
+}
+
+.server-row:hover {
+  background: mix(@card_bg_color, @fg_color, 0.05);
+}
+
+.server-row:active {
+  background: mix(@card_bg_color, @fg_color, 0.10);
+}
+
+.version-label {
+  color: @dim_label_color;
+  font-size: 11px;
+}

@@ -1,0 +1,5 @@
+[Runtime]
+name=ru.dlos.Vpn.Locale
+
+[ExtensionOf]
+ref=app/ru.dlos.Vpn/x86_64/master

@@ -1,0 +1,197 @@
+# SOME DESCRIPTIVE TITLE.
+# Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
+# This file is distributed under the same license as the vpn package.
+# FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
+#
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: vpn\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-08-24 14:04+0300\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Language: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+#: data/ru.dlos.Vpn.desktop.in:2
+msgid "vpn"
+msgstr ""
+
+#: data/ru.dlos.Vpn.desktop.in:8
+msgid "GTK;"
+msgstr ""
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:7 src/window.ui:6 src/window.ui:17
+msgid "VPN"
+msgstr ""
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:8
+msgid "Keep the summary shorter, between 10 and 35 characters"
+msgstr ""
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:10
+msgid "No description"
+msgstr ""
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:14
+msgid "Developer name"
+msgstr ""
+
+#: data/ru.dlos.Vpn.metainfo.xml.in:52 data/ru.dlos.Vpn.metainfo.xml.in:56
+msgid "A caption"
+msgstr ""
+
+#: data/ru.dlos.Vpn.gschema.xml:6
+msgid "VPN servers"
+msgstr ""
+
+#: data/ru.dlos.Vpn.gschema.xml:7
+msgid ""
+"User-defined Hysteria2 servers. Each entry is (id, name, flag, host, "
+"username, password, api-port, socks-port)."
+msgstr ""
+
+#: data/ru.dlos.Vpn.gschema.xml:14
+msgid "Last selected server id"
+msgstr ""
+
+#. Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
+#: src/main.py:61
+msgid "translator-credits"
+msgstr ""
+
+#: src/add_server.py:42
+msgid "_Add"
+msgstr ""
+
+#: src/add_server.ui:6
+msgid "Add Server"
+msgstr ""
+
+#: src/add_server.ui:12
+msgid "Connection"
+msgstr ""
+
+#: src/add_server.ui:13
+msgid "Hysteria2 server details"
+msgstr ""
+
+#: src/add_server.ui:16
+msgid "Name"
+msgstr ""
+
+#: src/add_server.ui:22
+msgid "Country"
+msgstr ""
+
+#: src/add_server.ui:45
+msgid "Host or IP address"
+msgstr ""
+
+#: src/add_server.ui:53
+msgid "Authentication"
+msgstr ""
+
+#: src/add_server.ui:56
+msgid "Username"
+msgstr ""
+
+#: src/add_server.ui:61
+msgid "Password / auth key"
+msgstr ""
+
+#: src/add_server.ui:66
+msgid "API port"
+msgstr ""
+
+#: src/server_picker.py:31
+msgid "Choose a server"
+msgstr ""
+
+#: src/server_picker.py:52
+msgid "Remove server"
+msgstr ""
+
+#: src/window.py:38 src/window.ui:49
+msgid "Disconnected"
+msgstr ""
+
+#: src/window.py:39 src/window.ui:50
+msgid "Tap the button to connect to the VPN"
+msgstr ""
+
+#: src/window.py:44 src/window.py:109
+msgid "Connecting…"
+msgstr ""
+
+#: src/window.py:45
+#, python-format
+msgid "Contacting %s"
+msgstr ""
+
+#: src/window.py:50
+msgid "Connected"
+msgstr ""
+
+#: src/window.py:51
+#, python-format
+msgid "Protected via %s"
+msgstr ""
+
+#: src/window.py:106
+msgid "Tap to Disconnect"
+msgstr ""
+
+#: src/window.py:112
+msgid "Tap to Connect"
+msgstr ""
+
+#: src/window.py:199
+#, python-format
+msgid "Could not reach %s"
+msgstr ""
+
+#: src/window.py:200
+msgid "Server is unreachable"
+msgstr ""
+
+#: src/window.py:242
+#, python-brace-format
+msgid "Connected — ↓ {down} ↑ {up}"
+msgstr ""
+
+#: src/window.py:249
+msgid "OK"
+msgstr ""
+
+#: src/window.ui:24
+msgid "Main Menu"
+msgstr ""
+
+#: src/window.ui:61
+msgid "Connect / Disconnect"
+msgstr ""
+
+#: src/window.ui:109
+msgid "Server"
+msgstr ""
+
+#: src/window.ui:116
+msgid "Aia, United States"
+msgstr ""
+
+#: src/window.ui:144
+msgid "_Preferences"
+msgstr ""
+
+#: src/window.ui:148
+msgid "_Keyboard Shortcuts"
+msgstr ""
+
+#: src/window.ui:152
+msgid "_About VPN"
+msgstr ""

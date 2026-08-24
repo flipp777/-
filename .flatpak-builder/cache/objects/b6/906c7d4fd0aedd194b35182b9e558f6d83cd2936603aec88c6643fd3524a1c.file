@@ -1,0 +1,14 @@
+[Desktop Entry]
+Name[ru]=vpn
+Name[de]=vpn
+Name=vpn
+Exec=vpn
+Icon=ru.dlos.Vpn
+Terminal=false
+Type=Application
+Categories=Utility;
+Keywords[ru]=GTK;
+Keywords[de]=GTK;
+Keywords=GTK;
+StartupNotify=true
+DBusActivatable=true
