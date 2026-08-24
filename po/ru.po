@@ -148,6 +148,51 @@ msgstr "Порт сервера"
 msgid "API port"
 msgstr "Порт API"
 
+#: src/window.py
+msgid "Edit connection settings (JSON)"
+msgstr "Редактировать настройки подключения (JSON)"
+
+#: src/server_config_editor.py src/server_config_editor.ui
+msgid "Server Config"
+msgstr "Конфигурация сервера"
+
+#: src/server_config_editor.py
+msgid "Revert"
+msgstr "Отменить правки"
+
+#: src/server_config_editor.py
+msgid "Delete server?"
+msgstr "Удалить сервер?"
+
+#: src/server_config_editor.py
+#, python-format
+msgid "%s and its connection settings will be removed."
+msgstr "%s и его настройки подключения будут удалены."
+
+#: src/server_config_editor.py
+msgid "Cancel"
+msgstr "Отмена"
+
+#: src/server_config_editor.py
+msgid "Delete"
+msgstr "Удалить"
+
+#: src/server_config_editor.ui
+msgid "_Save"
+msgstr "_Сохранить"
+
+#: src/server_config_editor.ui
+msgid "Delete server"
+msgstr "Удалить сервер"
+
+#: src/server_config_editor.ui
+msgid ""
+"Connection settings in JSON format (hysteria2 client config). Changes "
+"apply to new connections."
+msgstr ""
+"Настройки подключения в формате JSON (конфиг клиента hysteria2). "
+"Изменения применятся к новым подключениям."
+
 #: src/server_picker.py:29
 msgid "Choose a server"
 msgstr "Выбор сервера"

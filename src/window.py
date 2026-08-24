@@ -16,6 +16,7 @@ from .hysteria2_api import (
     Hysteria2Client,
     Hysteria2Error,
 )
+from .server_config_editor import ServerConfigDialog
 from .server_picker import ServerPickerDialog
 from .servers import (
     DEFAULT_SERVER,
@@ -184,7 +185,15 @@ class VpnWindow(Adw.ApplicationWindow):
             tag.add_css_class('dim-label')
             row.add_suffix(tag)
         row._prefs_server = srv
-        # Clicking a row selects that server.
+        # Clicking a row selects that server and opens its JSON config editor.
+        edit_btn = Gtk.Button(
+            icon_name='document-edit-symbolic',
+            valign=Gtk.Align.CENTER)
+        edit_btn.add_css_class('flat')
+        edit_btn.set_tooltip_text(_('Edit connection settings (JSON)'))
+        edit_btn.connect('clicked', self._on_edit_config_clicked, srv)
+        row.add_suffix(edit_btn)
+        # Clicking the row itself selects the server.
         row.connect('activated', self._on_prefs_row_activated)
         return row
 
@@ -194,6 +203,38 @@ class VpnWindow(Adw.ApplicationWindow):
         for r in self.prefs_servers_list:
             if getattr(r, '_check', None) is not None:
                 r._check.set_visible(r is row)
+
+    def _on_edit_config_clicked(self, _btn, srv):
+        self.open_server_config(srv)
+
+    def open_server_config(self, server):
+        """Open the JSON config editor for `server`."""
+        deletable = server.id.startswith('user-')
+        dlg = ServerConfigDialog(server, deletable=deletable)
+        dlg.connect('config-saved', self._on_config_saved)
+        dlg.connect('server-deleted', self._on_server_deleted_from_editor)
+        dlg.present(self)
+
+    def _on_config_saved(self, _dlg, server):
+        # New config applies to future connections; reconnect if active.
+        if (self._server.id == server.id
+                and self._state in ('connected', 'connecting')):
+            threading.Thread(
+                target=self._reconnect_thread,
+                args=(server,),
+                daemon=True).start()
+
+    def _on_server_deleted_from_editor(self, _dlg, server):
+        from .server_config import delete_server_config
+        remove_user_server(server.id)
+        delete_server_config(server.id)
+        self._populate_prefs_servers()
+        if self._server.id == server.id:
+            servers = load_servers()
+            wanted = get_selected_server_id()
+            fallback = next(
+                (s for s in servers if s.id == wanted), servers[0])
+            self._switch_to(fallback)
 
     def _on_add_clicked(self, *_):
         dlg = AddServerDialog()

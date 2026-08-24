@@ -6,6 +6,8 @@ data/ru.dlos.Vpn.gschema.xml
 src/main.py
 src/add_server.py
 src/add_server.ui
+src/server_config_editor.py
+src/server_config_editor.ui
 src/connection.py
 src/link_parser.py
 src/server_picker.py

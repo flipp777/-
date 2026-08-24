@@ -14,6 +14,7 @@ import shutil
 import subprocess
 
 from .hysteria2_api.models import Server
+from . import server_config
 
 
 class ConnectionError(Exception):
@@ -153,7 +154,9 @@ class TunnelConnection:
     # -- config file ---------------------------------------------------------
 
     def _write_config(self) -> str:
-        cfg = build_client_config(self._server, self._socks_port)
+        # Use the server's stored JSON config if the user has one;
+        # otherwise generate (and persist) a default from the Server data.
+        cfg = server_config.load_server_config(self._server)
         path = os.path.join(
             '/tmp', f'vpn-hysteria-{os.getpid()}-{id(self)}.json')
         with open(path, 'w') as fh:

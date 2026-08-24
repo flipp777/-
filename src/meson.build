@@ -32,11 +32,12 @@ vpn_sources = [
   'window.py',
   'server_picker.py',
   'add_server.py',
+  'server_config.py',
+  'server_config_editor.py',
   'link_parser.py',
   'servers.py',
   'connection.py',
 ]
-
 install_data(vpn_sources, install_dir: moduledir)
 
 hysteria2_api_sources = [

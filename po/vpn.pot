@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: vpn\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 19:26+0300\n"
+"POT-Creation-Date: 2026-08-24 20:02+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -143,71 +143,114 @@ msgstr ""
 msgid "API port"
 msgstr ""
 
+#: src/server_config_editor.py:66
+msgid "Revert"
+msgstr ""
+
+#: src/server_config_editor.py:100
+msgid "Delete server?"
+msgstr ""
+
+#: src/server_config_editor.py:101
+#, python-format
+msgid "%s and its connection settings will be removed."
+msgstr ""
+
+#: src/server_config_editor.py:104
+msgid "Cancel"
+msgstr ""
+
+#: src/server_config_editor.py:105
+msgid "Delete"
+msgstr ""
+
+#: src/server_config_editor.ui:6
+msgid "Server Config"
+msgstr ""
+
+#: src/server_config_editor.ui:25
+msgid "Delete server"
+msgstr ""
+
+#: src/server_config_editor.ui:31
+msgid "_Save"
+msgstr ""
+
+#: src/server_config_editor.ui:61
+msgid ""
+"Connection settings in JSON format (hysteria2 client config). Changes apply "
+"to new connections."
+msgstr ""
+
 #: src/server_picker.py:29
 msgid "Choose a server"
 msgstr ""
 
-#: src/server_picker.py:43 src/window.py:179
+#: src/server_picker.py:43 src/window.py:180
 msgid "Remove server"
 msgstr ""
 
-#: src/window.py:50 src/window.ui:56
+#: src/window.py:51 src/window.ui:56
 msgid "Disconnected"
 msgstr ""
 
-#: src/window.py:51 src/window.ui:57
+#: src/window.py:52 src/window.ui:57
 msgid "Tap the button to connect to the VPN"
 msgstr ""
 
-#: src/window.py:56 src/window.py:139
+#: src/window.py:57 src/window.py:140
 msgid "Connecting…"
 msgstr ""
 
-#: src/window.py:57
+#: src/window.py:58
 #, python-format
 msgid "Contacting %s"
 msgstr ""
 
-#: src/window.py:62
+#: src/window.py:63
 msgid "Connected"
 msgstr ""
 
-#: src/window.py:63
+#: src/window.py:64
 #, python-format
 msgid "Protected via %s"
 msgstr ""
 
-#: src/window.py:136
+#: src/window.py:137
 msgid "Tap to Disconnect"
 msgstr ""
 
-#: src/window.py:142
+#: src/window.py:143
 msgid "Tap to Connect"
 msgstr ""
 
-#: src/window.py:183
+#: src/window.py:184
 msgid "Built-in"
 msgstr ""
 
-#: src/window.py:290
+#: src/window.py:193
+msgid "Edit connection settings (JSON)"
+msgstr ""
+
+#: src/window.py:331
 msgid "Client exited during startup"
 msgstr ""
 
-#: src/window.py:328
+#: src/window.py:369
 #, python-format
 msgid "Could not reach %s"
 msgstr ""
 
-#: src/window.py:329
+#: src/window.py:370
 msgid "Server is unreachable"
 msgstr ""
 
-#: src/window.py:371
+#: src/window.py:412
 #, python-brace-format
 msgid "Connected — ↓ {down} ↑ {up}"
 msgstr ""
 
-#: src/window.py:378
+#: src/window.py:419
 msgid "OK"
 msgstr ""
 
