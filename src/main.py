@@ -59,8 +59,6 @@ class VpnApplication(Adw.Application):
                                 developer_name='Шурик',
                                 version='0.1.0',
                                 copyright='© 2026 Шурик, Балбес')
-        about.add_credit_section(_('Код'), ['Шурик'])
-        about.add_credit_section(_('Перевод'), ['Балбес'])
         about.present(self.props.active_window)
 
     def on_preferences_action(self, widget, _):
