@@ -100,6 +100,12 @@ class VpnWindow(Adw.ApplicationWindow):
         self._tunnel = None  # TunnelConnection while connected
 
         self.power_button.connect('clicked', self.on_power_clicked)
+        # The <style> block in the template does not survive template init
+        # reliably for child objects — add classes explicitly.
+        btn = self.power_button
+        btn.add_css_class('power-button')
+        if not btn.has_css_class('state-disconnected'):
+            btn.add_css_class('state-disconnected')
         self.server_row.connect('clicked', self.on_server_row_clicked)
         self.add_server_button.connect('clicked', self._on_add_clicked)
 
