@@ -173,21 +173,6 @@
                             <property name="orientation">vertical</property>
                             <property name="spacing">12</property>
 
-                            <!-- Auto-connect master switch card -->
-                            <child>
-                              <object class="GtkListBox" id="auto_connect_card">
-                                <property name="selection-mode">none</property>
-                                <property name="css-classes">boxed-list</property>
-                                <child>
-                                  <object class="AdwSwitchRow" id="auto_connect_row">
-                                    <property name="title" translatable="yes">Connect on startup</property>
-                                    <property name="subtitle" translatable="yes">Automatically connect to the last server</property>
-                                    <property name="active">false</property>
-                                  </object>
-                                </child>
-                              </object>
-                            </child>
-
                             <!-- Diagnostics section -->
                             <child>
                               <object class="GtkLabel">

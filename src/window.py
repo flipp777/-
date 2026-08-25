@@ -46,7 +46,6 @@ class VpnWindow(Adw.ApplicationWindow):
     # settings page widgets
     prefs_servers_list = Gtk.Template.Child()
     add_server_button = Gtk.Template.Child()
-    auto_connect_row = Gtk.Template.Child()
     verbose_logging_row = Gtk.Template.Child()
     system_proxy_row = Gtk.Template.Child()
     open_log_row = Gtk.Template.Child()
