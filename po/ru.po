@@ -402,3 +402,9 @@ msgstr "Использовать как системный прокси"
 #: src/window.ui
 msgid "Route desktop traffic through the tunnel while connected. Previous proxy settings are restored on disconnect"
 msgstr "Направлять трафик рабочей среды через туннель, пока есть подключение. Прежние настройки прокси будут восстановлены при отключении"
+
+msgid "Код"
+msgstr "Код"
+
+msgid "Перевод"
+msgstr "Перевод"

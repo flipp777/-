@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-25 13:53+0300\n"
+"POT-Creation-Date: 2026-08-25 15:56+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -19,7 +19,7 @@ msgstr ""
 
 #: data/ru.dlos.Vpn.desktop.in:2 data/ru.dlos.Vpn.metainfo.xml.in:7
 #: src/main.py:57 src/window.ui:6 src/window.ui:17 src/window.ui:24
-msgid "VPN"
+msgid "Ы"
 msgstr ""
 
 #: data/ru.dlos.Vpn.desktop.in:3
@@ -58,14 +58,14 @@ msgid "Traffic statistics from the server"
 msgstr ""
 
 #: data/ru.dlos.Vpn.metainfo.xml.in:24
-msgid "vi"
+msgid "Шурик"
 msgstr ""
 
-#: data/ru.dlos.Vpn.metainfo.xml.in:43
+#: data/ru.dlos.Vpn.metainfo.xml.in:49
 msgid "Main window"
 msgstr ""
 
-#: data/ru.dlos.Vpn.metainfo.xml.in:47
+#: data/ru.dlos.Vpn.metainfo.xml.in:53
 msgid "Server list"
 msgstr ""
 
@@ -103,7 +103,15 @@ msgid ""
 "restore previous settings on disconnect."
 msgstr ""
 
+#: src/main.py:63
+msgid "Код"
+msgstr ""
+
 #: src/main.py:64
+msgid "Перевод"
+msgstr ""
+
+#: src/main.py:66
 msgid "translator-credits"
 msgstr ""
 
@@ -202,7 +210,7 @@ msgstr ""
 msgid "Choose a server"
 msgstr ""
 
-#: src/server_picker.py:43 src/window.py:207
+#: src/server_picker.py:43 src/window.py:210
 msgid "Remove server"
 msgstr ""
 
@@ -214,7 +222,7 @@ msgstr ""
 msgid "Tap the button to connect to the VPN"
 msgstr ""
 
-#: src/window.py:65 src/window.py:166
+#: src/window.py:65 src/window.py:169
 msgid "Connecting…"
 msgstr ""
 
@@ -232,78 +240,78 @@ msgstr ""
 msgid "Protected via %s"
 msgstr ""
 
-#: src/window.py:155
+#: src/window.py:158
 msgid "Add a server to get started"
 msgstr ""
 
-#: src/window.py:163
+#: src/window.py:166
 msgid "Tap to Disconnect"
 msgstr ""
 
-#: src/window.py:169
+#: src/window.py:172
 msgid "Tap to Connect"
 msgstr ""
 
-#: src/window.py:211
+#: src/window.py:214
 msgid "Built-in"
 msgstr ""
 
-#: src/window.py:220
+#: src/window.py:223
 msgid "Edit connection settings (JSON)"
 msgstr ""
 
-#: src/window.py:242
+#: src/window.py:245
 msgid "Verbose logging enabled"
 msgstr ""
 
-#: src/window.py:243
+#: src/window.py:246
 #, python-format
 msgid ""
 "The log file will be filled on the next connection.\n"
 "Path: %s"
 msgstr ""
 
-#: src/window.py:386
+#: src/window.py:389
 msgid "No server"
 msgstr ""
 
-#: src/window.py:482
+#: src/window.py:495
 msgid ""
 "Server rejected the login. The password may be wrong, or the server has "
 "reached its connection limit (another client may already be using it)."
 msgstr ""
 
-#: src/window.py:486
+#: src/window.py:499
 msgid "Server did not respond. Check the address and port, or try again later."
 msgstr ""
 
-#: src/window.py:489
+#: src/window.py:502
 msgid "TLS connection failed. Try enabling \"insecure\" in the server config."
 msgstr ""
 
-#: src/window.py:492
+#: src/window.py:505
 msgid "Local proxy port is already in use by another application."
 msgstr ""
 
-#: src/window.py:495
+#: src/window.py:508
 msgid "Client exited during startup"
 msgstr ""
 
-#: src/window.py:504
+#: src/window.py:517
 #, python-format
 msgid "Could not reach %s"
 msgstr ""
 
-#: src/window.py:505
+#: src/window.py:518
 msgid "Server is unreachable"
 msgstr ""
 
-#: src/window.py:547
+#: src/window.py:560
 #, python-brace-format
 msgid "Connected — ↓ {down} ↑ {up}"
 msgstr ""
 
-#: src/window.py:554
+#: src/window.py:567
 msgid "OK"
 msgstr ""
 

@@ -24,6 +24,12 @@
     <name>Шурик</name>
   </developer>
 
+  <credits>
+    <credit type="author">Шурик</credit>
+    <credit type="developer">Шурик</credit>
+    <credit type="translator">Балбес</credit>
+  </credits>
+
   <url type="homepage">https://example.org/</url>
   <url type="vcs-browser">https://example.org/repository</url>
   <url type="bugtracker">https://example.org/issues</url>
