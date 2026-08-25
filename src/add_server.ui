@@ -15,14 +15,7 @@
               <object class="AdwEntryRow" id="link_row">
                 <property name="title" translatable="yes">Server link (hysteria2://…)</property>
                 <property name="show-apply-button">false</property>
-                <signal name="changed" handler="on_link_changed"/>
-              </object>
-            </child>
-            <child>
-              <object class="GtkButton" id="import_button">
-                <property name="label" translatable="yes">_Fill from link</property>
-                <property name="use-underline">true</property>
-                <signal name="clicked" handler="on_import_clicked"/>
+                
               </object>
             </child>
           </object>
@@ -41,16 +34,6 @@
               <object class="AdwEntryRow" id="host_row">
                 <property name="title" translatable="yes">Host or IP address</property>
                 <property name="input-purpose">url</property>
-              </object>
-            </child>
-          </object>
-        </child>
-        <child>
-          <object class="AdwPreferencesGroup">
-            <property name="title" translatable="yes">Authentication</property>
-            <child>
-              <object class="AdwEntryRow" id="username_row">
-                <property name="title" translatable="yes">Username</property>
               </object>
             </child>
             <child>
@@ -84,6 +67,29 @@
                     <property name="page-increment">10</property>
                   </object>
                 </property>
+              </object>
+            </child>
+          </object>
+        </child>
+        <child>
+          <object class="AdwPreferencesGroup">
+            <property name="margin-top">6</property>
+            <property name="margin-bottom">18</property>
+            <child>
+              <object class="GtkButton" id="import_button">
+                <property name="label" translatable="yes">_Fill from link</property>
+                <property name="use-underline">true</property>
+                
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="add_button">
+                <property name="label" translatable="yes">_Add Server</property>
+                <property name="use-underline">true</property>
+                <property name="css-classes">suggested-action,pill</property>
+                <property name="halign">center</property>
+                <property name="margin-top">4</property>
+                
               </object>
             </child>
           </object>
