@@ -227,15 +227,20 @@ class TunnelConnection:
                 return False
             rc = proc.poll()
             if rc is not None:
+                # Process exited: read() is safe now (EOF is reachable).
                 self._drain_log()
                 return False
             time.sleep(0.25)
         if self._stop_requested:
             return False
-        self._drain_log()
         return True
 
     def _drain_log(self):
+        """Read remaining stderr without blocking.
+
+        Only called after the process exited; reading from a live
+        process's PIPE would block forever once the 64K buffer fills.
+        """
         try:
             stderr = self._proc.stderr if self._proc else None
             if stderr and not stderr.closed:
