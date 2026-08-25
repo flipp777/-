@@ -106,6 +106,9 @@ class VpnWindow(Adw.ApplicationWindow):
         btn.add_css_class('power-button')
         if not btn.has_css_class('state-disconnected'):
             btn.add_css_class('state-disconnected')
+        # The <style> block in the template is unreliable for child
+        # objects — add the card style class explicitly.
+        self.server_row.add_css_class('server-row')
         self.server_row.connect('clicked', self.on_server_row_clicked)
         self.add_server_button.connect('clicked', self._on_add_clicked)
 
