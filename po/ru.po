@@ -96,6 +96,10 @@ msgstr "vi"
 msgid "Add Server"
 msgstr "Добавить сервер"
 
+#. Button label (add-server dialog)
+msgid "_Add Server"
+msgstr "_Добавить сервер"
+
 #: src/add_server.ui:12
 msgid "Import link"
 msgstr "Импорт ссылки"

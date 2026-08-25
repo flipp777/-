@@ -15,7 +15,14 @@
               <object class="AdwEntryRow" id="link_row">
                 <property name="title" translatable="yes">Server link (hysteria2://…)</property>
                 <property name="show-apply-button">false</property>
-                
+
+              </object>
+            </child>
+            <child>
+              <object class="GtkButton" id="import_button">
+                <property name="label" translatable="yes">_Fill from link</property>
+                <property name="use-underline">true</property>
+
               </object>
             </child>
           </object>
@@ -75,13 +82,6 @@
           <object class="AdwPreferencesGroup">
             <property name="margin-top">6</property>
             <property name="margin-bottom">18</property>
-            <child>
-              <object class="GtkButton" id="import_button">
-                <property name="label" translatable="yes">_Fill from link</property>
-                <property name="use-underline">true</property>
-                
-              </object>
-            </child>
             <child>
               <object class="GtkButton" id="add_button">
                 <property name="label" translatable="yes">_Add Server</property>

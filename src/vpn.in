@@ -31,6 +31,10 @@ localedir = '@localedir@'
 
 sys.path.insert(1, pkgdatadir)
 signal.signal(signal.SIGINT, signal.SIG_DFL)
+try:
+    locale.setlocale(locale.LC_ALL, '')
+except locale.Error:
+    pass  # keep C locale if the system locale is unavailable
 # Bind on the C level (for GTK/libadwaita .ui templates) ...
 locale.bindtextdomain('vpn', localedir)
 locale.textdomain('vpn')
