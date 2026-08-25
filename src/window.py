@@ -119,6 +119,7 @@ class VpnWindow(Adw.ApplicationWindow):
         # Tear the tunnel down synchronously (terminate+wait is fast) so
         # the ports are released before we go, then quit the process —
         # otherwise GApplication lingers as a D-Bus service holding state.
+        self._state = 'disconnected'
         self._stop_connection()
         self.get_application().quit()
         return False
@@ -401,6 +402,10 @@ class VpnWindow(Adw.ApplicationWindow):
         tunnel = None
         for attempt in range(len(self.AUTH_RETRY_DELAYS) + 1):
             tunnel = TunnelConnection(server)
+            # Register immediately so close-request can stop this very
+            # instance (start() checks the flag as soon as the process
+            # appears and during its wait loop).
+            self._tunnel = tunnel
             try:
                 started = tunnel.start(timeout=8.0)
                 err = None if started else self._describe_startup_failure(tunnel)
