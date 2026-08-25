@@ -1,4 +1,4 @@
-# vpn
+# vpn hysteria 2
 
 Более-менее приличное приложение VPN для Debian (Gnome) с flatpak.
 
