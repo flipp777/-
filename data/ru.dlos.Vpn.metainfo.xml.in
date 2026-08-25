@@ -35,6 +35,12 @@
   <url type="bugtracker">https://example.org/issues</url>
 
   <translation type="gettext">vpn</translation>
+  <!-- Explicit language coverage; without this GNOME Software shows the
+       "will be displayed in English / help translate" banner. -->
+  <languages>
+    <lang percentage="100">en</lang>
+    <lang percentage="100">ru</lang>
+  </languages>
   <launchable type="desktop-id">ru.dlos.Vpn.desktop</launchable>
   <content_rating type="oars-1.1" />
 
