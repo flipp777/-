@@ -445,19 +445,6 @@
                         <property name="title">Server</property>
                       </object>
                     </property>
-                    <child type="start">
-                      <object class="GtkButton" id="config_delete_button">
-                        <property name="icon-name">user-trash-symbolic</property>
-                        <property name="tooltip-text" translatable="yes">Delete server</property>
-                      </object>
-                    </child>
-                    <child type="end">
-                      <object class="GtkButton" id="config_save_button">
-                        <property name="label" translatable="yes">_Save</property>
-                        <property name="use-underline">true</property>
-                        <property name="css-classes">suggested-action</property>
-                      </object>
-                    </child>
                   </object>
                 </child>
                 <child type="top">
@@ -506,6 +493,15 @@
                                     </property>
                                   </object>
                                 </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkButton" id="config_save_button">
+                                <property name="label" translatable="yes">_Save</property>
+                                <property name="use-underline">true</property>
+                                <property name="halign">center</property>
+                                <property name="margin-top">12</property>
+                                <property name="css-classes">suggested-action,pill</property>
                               </object>
                             </child>
                           </object>

@@ -65,7 +65,6 @@ class VpnWindow(Adw.ApplicationWindow):
 
     # server config editor page widgets
     config_title_widget = Gtk.Template.Child()
-    config_delete_button = Gtk.Template.Child()
     config_save_button = Gtk.Template.Child()
     error_banner_bin = Gtk.Template.Child()
     hint_label = Gtk.Template.Child()
@@ -123,10 +122,8 @@ class VpnWindow(Adw.ApplicationWindow):
         self._link_info = None  # params captured from a hysteria2:// link
         self.link_row.connect('changed', self._on_link_changed)
         self.add_button.connect('clicked', self._on_add_server_confirm)
-        # Server config editor page buttons.
+        # Server config editor page: save button sits under the JSON editor.
         self.config_save_button.connect('clicked', self._on_config_save_clicked)
-        self.config_delete_button.connect('clicked',
-                                          self._on_config_delete_clicked)
 
         # in-window settings action (menu -> Settings)
         action = Gio.SimpleAction.new('open-settings', None)
@@ -295,9 +292,6 @@ class VpnWindow(Adw.ApplicationWindow):
         from . import server_config
         self._config_server = server
         self.config_title_widget.set_title(server.name)
-        # Built-in servers cannot be deleted.
-        self.config_delete_button.set_visible(
-            server.id.startswith('user-'))
         self._config_banner = None
         self.error_banner_bin.set_child(None)
         cfg = server_config.load_server_config(server)
@@ -341,25 +335,6 @@ class VpnWindow(Adw.ApplicationWindow):
             self._config_banner.set_revealed(False)
         self._on_config_saved(None, self._config_server)
         self.nav_view.pop_to_tag('settings')
-
-    def _on_config_delete_clicked(self, *_):
-        confirm = Adw.AlertDialog(
-            title=_('Delete server?'),
-            body=_('%s and its connection settings will be removed.')
-                 % self._config_server.name,
-        )
-        confirm.add_response('cancel', _('Cancel'))
-        confirm.add_response('delete', _('Delete'))
-        confirm.set_response_appearance('delete',
-                                        Adw.ResponseAppearance.DESTRUCTIVE)
-
-        def on_response(_dlg, response):
-            if response == 'delete':
-                self._on_server_deleted_from_editor(None,
-                                                    self._config_server)
-                self.nav_view.pop_to_tag('settings')
-        confirm.connect('response', on_response)
-        confirm.present(self)
 
     def _on_config_saved(self, _dlg, server):
         # New config applies to future connections; reconnect if active.
