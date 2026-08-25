@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-25 15:56+0300\n"
+"POT-Creation-Date: 2026-08-25 22:03+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -18,7 +18,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 
 #: data/ru.dlos.Vpn.desktop.in:2 data/ru.dlos.Vpn.metainfo.xml.in:7
-#: src/main.py:57 src/window.ui:6 src/window.ui:17 src/window.ui:24
+#: src/main.py:59 src/window.ui:6 src/window.ui:17 src/window.ui:24
 msgid "Ы"
 msgstr ""
 
@@ -61,11 +61,11 @@ msgstr ""
 msgid "Шурик"
 msgstr ""
 
-#: data/ru.dlos.Vpn.metainfo.xml.in:49
+#: data/ru.dlos.Vpn.metainfo.xml.in:55
 msgid "Main window"
 msgstr ""
 
-#: data/ru.dlos.Vpn.metainfo.xml.in:53
+#: data/ru.dlos.Vpn.metainfo.xml.in:59
 msgid "Server list"
 msgstr ""
 
@@ -93,7 +93,7 @@ msgid ""
 "config directory."
 msgstr ""
 
-#: data/ru.dlos.Vpn.gschema.xml:26 src/window.ui:188
+#: data/ru.dlos.Vpn.gschema.xml:26 src/window.ui:178
 msgid "Use as system proxy"
 msgstr ""
 
@@ -103,215 +103,141 @@ msgid ""
 "restore previous settings on disconnect."
 msgstr ""
 
-#: src/main.py:63
-msgid "Код"
-msgstr ""
-
-#: src/main.py:64
-msgid "Перевод"
-msgstr ""
-
-#: src/main.py:66
-msgid "translator-credits"
-msgstr ""
-
-#: src/add_server.ui:6
-msgid "Add Server"
-msgstr ""
-
-#: src/add_server.ui:12
-msgid "Import link"
-msgstr ""
-
-#: src/add_server.ui:13
-msgid "Paste a hysteria2:// link to fill the form"
-msgstr ""
-
-#: src/add_server.ui:16
-msgid "Server link (hysteria2://…)"
-msgstr ""
-
-#: src/add_server.ui:23
-msgid "_Fill from link"
-msgstr ""
-
-#: src/add_server.ui:34
-msgid "Connection"
-msgstr ""
-
-#: src/add_server.ui:35
-msgid "Hysteria2 server details"
-msgstr ""
-
-#: src/add_server.ui:38
-msgid "Name"
-msgstr ""
-
-#: src/add_server.ui:44
-msgid "Host or IP address"
-msgstr ""
-
-#: src/add_server.ui:50
-msgid "Password / auth key"
-msgstr ""
-
-#: src/add_server.ui:55
-msgid "Server port"
-msgstr ""
-
-#: src/add_server.ui:69
-msgid "API port"
-msgstr ""
-
-#: src/add_server.ui:89
-msgid "_Add Server"
-msgstr ""
-
-#: src/server_config_editor.py:66
-msgid "Revert"
-msgstr ""
-
-#: src/server_config_editor.py:100
-msgid "Delete server?"
-msgstr ""
-
-#: src/server_config_editor.py:101
-#, python-format
-msgid "%s and its connection settings will be removed."
-msgstr ""
-
-#: src/server_config_editor.py:104
-msgid "Cancel"
-msgstr ""
-
-#: src/server_config_editor.py:105
-msgid "Delete"
-msgstr ""
-
-#: src/server_config_editor.ui:6
-msgid "Server Config"
-msgstr ""
-
-#: src/server_config_editor.ui:25
-msgid "Delete server"
-msgstr ""
-
-#: src/server_config_editor.ui:31
-msgid "_Save"
-msgstr ""
-
-#: src/server_config_editor.ui:61
-msgid ""
-"Connection settings in JSON format (hysteria2 client config). Changes apply "
-"to new connections."
-msgstr ""
-
-#: src/server_picker.py:29
-msgid "Choose a server"
-msgstr ""
-
-#: src/server_picker.py:43 src/window.py:210
-msgid "Remove server"
-msgstr ""
-
-#: src/window.py:59 src/window.ui:56
+#: src/window.py:78 src/window.ui:56
 msgid "Disconnected"
 msgstr ""
 
-#: src/window.py:60 src/window.ui:57
+#: src/window.py:79 src/window.ui:57
 msgid "Tap the button to connect to the VPN"
 msgstr ""
 
-#: src/window.py:65 src/window.py:169
+#: src/window.py:84 src/window.py:201
 msgid "Connecting…"
 msgstr ""
 
-#: src/window.py:66
+#: src/window.py:85
 #, python-format
 msgid "Contacting %s"
 msgstr ""
 
-#: src/window.py:71
+#: src/window.py:90
 msgid "Connected"
 msgstr ""
 
-#: src/window.py:72
+#: src/window.py:91
 #, python-format
 msgid "Protected via %s"
 msgstr ""
 
-#: src/window.py:158
+#: src/window.py:190
 msgid "Add a server to get started"
 msgstr ""
 
-#: src/window.py:166
+#: src/window.py:198
 msgid "Tap to Disconnect"
 msgstr ""
 
-#: src/window.py:172
+#: src/window.py:204
 msgid "Tap to Connect"
 msgstr ""
 
-#: src/window.py:214
-msgid "Built-in"
-msgstr ""
-
-#: src/window.py:223
-msgid "Edit connection settings (JSON)"
-msgstr ""
-
-#: src/window.py:245
-msgid "Verbose logging enabled"
+#: src/window.py:242
+msgid "Remove server"
 msgstr ""
 
 #: src/window.py:246
+msgid "Built-in"
+msgstr ""
+
+#: src/window.py:256
+msgid "Edit connection settings (JSON)"
+msgstr ""
+
+#: src/window.py:278
+msgid "Verbose logging enabled"
+msgstr ""
+
+#: src/window.py:279
 #, python-format
 msgid ""
 "The log file will be filled on the next connection.\n"
 "Path: %s"
 msgstr ""
 
-#: src/window.py:389
+#: src/window.py:317
+msgid "Revert"
+msgstr ""
+
+#: src/window.py:553
 msgid "No server"
 msgstr ""
 
-#: src/window.py:495
+#: src/window.py:661
+msgid ""
+"Server address could not be resolved. Check the hostname for typos and your "
+"internet connection."
+msgstr ""
+
+#: src/window.py:664
+msgid ""
+"Connection refused. The server may be offline, or the port in the server "
+"settings is wrong."
+msgstr ""
+
+#: src/window.py:668
+msgid ""
+"Server unreachable: no network route to it. Check your internet connection."
+msgstr ""
+
+#: src/window.py:672
+msgid ""
+"Server did not respond in time. It may be offline, blocked by your ISP, or "
+"the port may be wrong."
+msgstr ""
+
+#: src/window.py:676
 msgid ""
 "Server rejected the login. The password may be wrong, or the server has "
 "reached its connection limit (another client may already be using it)."
 msgstr ""
 
-#: src/window.py:499
+#: src/window.py:680
 msgid "Server did not respond. Check the address and port, or try again later."
 msgstr ""
 
-#: src/window.py:502
+#: src/window.py:683
 msgid "TLS connection failed. Try enabling \"insecure\" in the server config."
 msgstr ""
 
-#: src/window.py:505
+#: src/window.py:686
 msgid "Local proxy port is already in use by another application."
 msgstr ""
 
-#: src/window.py:508
-msgid "Client exited during startup"
+#: src/window.py:689
+msgid "Invalid server configuration. Check the server settings (JSON)."
 msgstr ""
 
-#: src/window.py:517
+#: src/window.py:691
+msgid ""
+"The VPN client exited unexpectedly during startup. Check verbose logging for "
+"details."
+msgstr ""
+
+#: src/window.py:701
 #, python-format
 msgid "Could not reach %s"
 msgstr ""
 
-#: src/window.py:518
+#: src/window.py:702
 msgid "Server is unreachable"
 msgstr ""
 
-#: src/window.py:560
+#: src/window.py:744
 #, python-brace-format
 msgid "Connected — ↓ {down} ↑ {up}"
 msgstr ""
 
-#: src/window.py:567
+#: src/window.py:751
 msgid "OK"
 msgstr ""
 
@@ -336,48 +262,98 @@ msgid "Settings"
 msgstr ""
 
 #: src/window.ui:179
-msgid "Diagnostics"
-msgstr ""
-
-#: src/window.ui:189
 msgid ""
 "Route desktop traffic through the tunnel while connected. Previous proxy "
 "settings are restored on disconnect"
 msgstr ""
 
-#: src/window.ui:199
+#: src/window.ui:189
 msgid "Verbose logging"
 msgstr ""
 
-#: src/window.ui:200
+#: src/window.ui:190
 msgid "Log full connection details to a file. Applies to new connections"
 msgstr ""
 
-#: src/window.ui:206
+#: src/window.ui:196
 msgid "Open connection log"
 msgstr ""
 
-#: src/window.ui:213
+#: src/window.ui:203
 msgid "Open the log file"
 msgstr ""
 
-#: src/window.ui:224
+#: src/window.ui:214 src/window.ui:395 src/window.ui:403
 msgid "Servers"
 msgstr ""
 
-#: src/window.ui:246
+#: src/window.ui:236
 msgid "_Add Server…"
 msgstr ""
 
-#: src/window.ui:269
+#: src/window.ui:257 src/window.ui:265
+msgid "Add Server"
+msgstr ""
+
+#: src/window.ui:289
+msgid "Import link"
+msgstr ""
+
+#: src/window.ui:301
+msgid "Server link (hysteria2://…)"
+msgstr ""
+
+#: src/window.ui:311
+msgid "Connection"
+msgstr ""
+
+#: src/window.ui:324
+msgid "Name"
+msgstr ""
+
+#: src/window.ui:330
+msgid "Host or IP address"
+msgstr ""
+
+#: src/window.ui:336
+msgid "Password / auth key"
+msgstr ""
+
+#: src/window.ui:341
+msgid "Server port"
+msgstr ""
+
+#: src/window.ui:355
+msgid "API port"
+msgstr ""
+
+#: src/window.ui:373
+msgid "_Add Server"
+msgstr ""
+
+#: src/window.ui:437
+msgid "Server Config"
+msgstr ""
+
+#: src/window.ui:472
+msgid ""
+"Connection settings in JSON format (hysteria2 client config). Changes apply "
+"to new connections."
+msgstr ""
+
+#: src/window.ui:500
+msgid "_Save"
+msgstr ""
+
+#: src/window.ui:524
 msgid "_Settings"
 msgstr ""
 
-#: src/window.ui:273
+#: src/window.ui:528
 msgid "_Keyboard Shortcuts"
 msgstr ""
 
-#: src/window.ui:277
+#: src/window.ui:532
 msgid "_About VPN"
 msgstr ""
 

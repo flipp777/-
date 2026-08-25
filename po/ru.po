@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: vpn\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 19:26+0300\n"
+"POT-Creation-Date: 2026-08-25 22:03+0300\n"
 "PO-Revision-Date: 2026-08-24 19:30+0300\n"
 "Last-Translator: vi\n"
 "Language-Team: Russian\n"
@@ -18,9 +18,9 @@ msgstr ""
 "n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);\n"
 
 #: data/ru.dlos.Vpn.desktop.in:2 data/ru.dlos.Vpn.metainfo.xml.in:7
-#: src/main.py:57 src/window.ui:6 src/window.ui:17 src/window.ui:24
-msgid "VPN"
-msgstr "Ы"
+#: src/main.py:59 src/window.ui:6 src/window.ui:17 src/window.ui:24
+msgid "Ы"
+msgstr ""
 
 #: data/ru.dlos.Vpn.desktop.in:3
 msgid "Connect to your Hysteria2 VPN servers"
@@ -61,14 +61,14 @@ msgid "Traffic statistics from the server"
 msgstr "Статистика трафика с сервера"
 
 #: data/ru.dlos.Vpn.metainfo.xml.in:24
-msgid "vi"
-msgstr "vi"
+msgid "Шурик"
+msgstr ""
 
-#: data/ru.dlos.Vpn.metainfo.xml.in:43
+#: data/ru.dlos.Vpn.metainfo.xml.in:55
 msgid "Main window"
 msgstr "Главное окно"
 
-#: data/ru.dlos.Vpn.metainfo.xml.in:47
+#: data/ru.dlos.Vpn.metainfo.xml.in:59
 msgid "Server list"
 msgstr "Список серверов"
 
@@ -88,188 +88,167 @@ msgstr ""
 msgid "Last selected server id"
 msgstr "Идентификатор последнего выбранного сервера"
 
-#: src/main.py:64
-msgid "translator-credits"
-msgstr "vi"
+#: data/ru.dlos.Vpn.gschema.xml:18
+msgid "Verbose connection logging"
+msgstr "Подробное журналирование подключения"
 
-#: src/add_server.py:39 src/add_server.ui:6
-msgid "Add Server"
-msgstr "Добавить сервер"
-
-#: src/window.py
-msgid "Add a server to get started"
-msgstr "Добавьте сервер, чтобы начать"
-
-#: src/window.py
-msgid "No server"
-msgstr "Нет сервера"
-
-#: src/window.py
-msgid "_Add Server"
-msgstr "_Добавить сервер"
-
-#: src/add_server.ui:12
-msgid "Import link"
-msgstr "Импорт ссылки"
-
-#: src/add_server.ui:13
-msgid "Paste a hysteria2:// link to fill the form"
-msgstr "Вставьте ссылку hysteria2:// для заполнения формы"
-
-#: src/add_server.ui:16
-msgid "Server link (hysteria2://…)"
-msgstr "Ссылка на сервер (hysteria2://…)"
-
-#: src/add_server.ui:23
-msgid "_Fill from link"
-msgstr "_Заполнить из ссылки"
-
-#: src/add_server.ui:32
-msgid "Connection"
-msgstr "Подключение"
-
-#: src/add_server.ui:33
-msgid "Hysteria2 server details"
-msgstr "Параметры сервера Hysteria2"
-
-#: src/add_server.ui:36
-msgid "Name"
-msgstr "Название"
-
-#: src/add_server.ui:42
-msgid "Host or IP address"
-msgstr "Хост или IP-адрес"
-
-#: src/add_server.ui:50
-msgid "Authentication"
-msgstr "Аутентификация"
-
-#: src/add_server.ui:53
-msgid "Username"
-msgstr "Имя пользователя"
-
-#: src/add_server.ui:58
-msgid "Password / auth key"
-msgstr "Пароль / ключ аутентификации"
-
-#: src/add_server.ui:63
-msgid "Server port"
-msgstr "Порт сервера"
-
-#: src/add_server.ui:77
-msgid "API port"
-msgstr "Порт API"
-
-#: src/window.py
-msgid "Edit connection settings (JSON)"
-msgstr "Редактировать настройки подключения (JSON)"
-
-#: src/server_config_editor.py src/server_config_editor.ui
-msgid "Server Config"
-msgstr "Конфигурация сервера"
-
-#: src/server_config_editor.py
-msgid "Revert"
-msgstr "Отменить правки"
-
-#: src/server_config_editor.py
-msgid "Delete server?"
-msgstr "Удалить сервер?"
-
-#: src/server_config_editor.py
-#, python-format
-msgid "%s and its connection settings will be removed."
-msgstr "%s и его настройки подключения будут удалены."
-
-#: src/server_config_editor.py
-msgid "Cancel"
-msgstr "Отмена"
-
-#: src/server_config_editor.py
-msgid "Delete"
-msgstr "Удалить"
-
-#: src/server_config_editor.ui
-msgid "_Save"
-msgstr "_Сохранить"
-
-#: src/server_config_editor.ui
-msgid "Delete server"
-msgstr "Удалить сервер"
-
-#: src/server_config_editor.ui
+#: data/ru.dlos.Vpn.gschema.xml:19
 msgid ""
-"Connection settings in JSON format (hysteria2 client config). Changes "
-"apply to new connections."
+"Log full hysteria client output (debug level) to a log file under the app "
+"config directory."
 msgstr ""
-"Настройки подключения в формате JSON (конфиг клиента hysteria2). "
-"Изменения применятся к новым подключениям."
+"Записывать полный вывод клиента hysteria (уровень debug)\n"
+"\t\t\t\tв файл журнала в каталоге конфигурации приложения."
 
-#: src/server_picker.py:29
-msgid "Choose a server"
-msgstr "Выбор сервера"
+#: data/ru.dlos.Vpn.gschema.xml:26 src/window.ui:178
+msgid "Use as system proxy"
+msgstr "Использовать как системный прокси"
 
-#: src/server_picker.py:43 src/window.py:179
-msgid "Remove server"
-msgstr "Удалить сервер"
+#: data/ru.dlos.Vpn.gschema.xml:27
+msgid ""
+"When connected, point the GNOME system proxy at the local tunnel listener; "
+"restore previous settings on disconnect."
+msgstr "При подключении направлять системный прокси GNOME на локальный туннель; при отключении восстанавливать прежние настройки."
 
-#: src/window.py:50 src/window.ui:56
+#: src/window.py:78 src/window.ui:56
 msgid "Disconnected"
 msgstr "Отключено"
 
-#: src/window.py:51 src/window.ui:57
+#: src/window.py:79 src/window.ui:57
 msgid "Tap the button to connect to the VPN"
 msgstr "Нажмите кнопку, чтобы подключиться к VPN"
 
-#: src/window.py:56 src/window.py:139
+#: src/window.py:84 src/window.py:201
 msgid "Connecting…"
 msgstr "Подключение…"
 
-#: src/window.py:57
+#: src/window.py:85
 #, python-format
 msgid "Contacting %s"
 msgstr "Соединение с %s"
 
-#: src/window.py:62
+#: src/window.py:90
 msgid "Connected"
 msgstr "Подключено"
 
-#: src/window.py:63
+#: src/window.py:91
 #, python-format
 msgid "Protected via %s"
 msgstr "Защищено через %s"
 
-#: src/window.py:136
+#: src/window.py:190
+msgid "Add a server to get started"
+msgstr "Добавьте сервер, чтобы начать"
+
+#: src/window.py:198
 msgid "Tap to Disconnect"
 msgstr "Нажмите для отключения"
 
-#: src/window.py:142
+#: src/window.py:204
 msgid "Tap to Connect"
 msgstr "Нажмите для подключения"
 
-#: src/window.py:183
+#: src/window.py:242
+msgid "Remove server"
+msgstr "Удалить сервер"
+
+#: src/window.py:246
 msgid "Built-in"
 msgstr "Встроенный"
 
-#: src/window.py:290
-msgid "Client exited during startup"
-msgstr "Клиент завершился во время запуска"
+#: src/window.py:256
+msgid "Edit connection settings (JSON)"
+msgstr "Редактировать настройки подключения (JSON)"
 
-#: src/window.py:328
+#: src/window.py:278
+msgid "Verbose logging enabled"
+msgstr "Подробный журнал включён"
+
+#: src/window.py:279
+#, python-format
+msgid ""
+"The log file will be filled on the next connection.\n"
+"Path: %s"
+msgstr ""
+"Файл журнала будет заполнен при следующем подключении.\n"
+"Путь: %s"
+
+#: src/window.py:317
+msgid "Revert"
+msgstr "Отменить правки"
+
+#: src/window.py:553
+msgid "No server"
+msgstr "Нет сервера"
+
+#: src/window.py:661
+msgid ""
+"Server address could not be resolved. Check the hostname for typos and your "
+"internet connection."
+msgstr "Не удалось определить адрес сервера. Проверьте имя хоста на опечатки и подключение к интернету."
+
+#: src/window.py:664
+msgid ""
+"Connection refused. The server may be offline, or the port in the server "
+"settings is wrong."
+msgstr "Соединение отклонено. Сервер может быть выключен, или указан неверный порт в настройках сервера."
+
+#: src/window.py:668
+msgid ""
+"Server unreachable: no network route to it. Check your internet connection."
+msgstr "Сервер недоступен: нет сетевого маршрута до него. Проверьте подключение к интернету."
+
+#: src/window.py:672
+msgid ""
+"Server did not respond in time. It may be offline, blocked by your ISP, or "
+"the port may be wrong."
+msgstr "Сервер не ответил вовремя. Возможно, он офлайн, блокируется провайдером или указан неверный порт."
+
+#: src/window.py:676
+msgid ""
+"Server rejected the login. The password may be wrong, or the server has "
+"reached its connection limit (another client may already be using it)."
+msgstr ""
+"Сервер отклонил вход. Возможные причины: неверный пароль или достигнут лимит "
+"подключений на сервере (его уже использует другой клиент)."
+
+#: src/window.py:680
+msgid "Server did not respond. Check the address and port, or try again later."
+msgstr "Сервер не отвечает. Проверьте адрес и порт или повторите позже."
+
+#: src/window.py:683
+msgid "TLS connection failed. Try enabling \"insecure\" in the server config."
+msgstr "Ошибка TLS. Попробуйте включить «insecure» в конфигурации сервера."
+
+#: src/window.py:686
+msgid "Local proxy port is already in use by another application."
+msgstr "Локальный порт прокси уже занят другим приложением."
+
+#: src/window.py:689
+msgid "Invalid server configuration. Check the server settings (JSON)."
+msgstr "Неверная конфигурация сервера. Проверьте настройки сервера (JSON)."
+
+#: src/window.py:691
+msgid ""
+"The VPN client exited unexpectedly during startup. Check verbose logging for "
+"details."
+msgstr "VPN-клиент неожиданно завершился при запуске. Подробности — в журнале (включите подробное логирование в настройках)."
+
+#: src/window.py:701
 #, python-format
 msgid "Could not reach %s"
 msgstr "Не удалось подключиться к %s"
 
-#: src/window.py:329
+#: src/window.py:702
 msgid "Server is unreachable"
 msgstr "Сервер недоступен"
 
-#: src/window.py:371
+#: src/window.py:744
 #, python-brace-format
 msgid "Connected — ↓ {down} ↑ {up}"
 msgstr "Подключено — ↓ {down} ↑ {up}"
 
-#: src/window.py:378
+#: src/window.py:751
 msgid "OK"
 msgstr "ОК"
 
@@ -293,31 +272,104 @@ msgstr "Айя, США"
 msgid "Settings"
 msgstr "Настройки"
 
-#: src/window.ui:183
-msgid "Connect on startup"
-msgstr "Подключаться при запуске"
+#: src/window.ui:179
+msgid ""
+"Route desktop traffic through the tunnel while connected. Previous proxy "
+"settings are restored on disconnect"
+msgstr ""
+"Направлять трафик рабочей среды через туннель, пока есть подключение. "
+"Прежние настройки прокси будут восстановлены при отключении"
 
-#: src/window.ui:184
-msgid "Automatically connect to the last server"
-msgstr "Автоматически подключаться к последнему серверу"
+#: src/window.ui:189
+msgid "Verbose logging"
+msgstr "Подробный журнал"
 
-#: src/window.ui:194
+#: src/window.ui:190
+msgid "Log full connection details to a file. Applies to new connections"
+msgstr ""
+"Записывать подробности подключения в файл. Применяется к новым подключениям"
+
+#: src/window.ui:196
+msgid "Open connection log"
+msgstr "Открыть журнал подключений"
+
+#: src/window.ui:203
+msgid "Open the log file"
+msgstr "Открыть файл журнала"
+
+#: src/window.ui:214 src/window.ui:395 src/window.ui:403
 msgid "Servers"
 msgstr "Серверы"
 
-#: src/window.ui:216
+#: src/window.ui:236
 msgid "_Add Server…"
 msgstr "_Добавить сервер…"
 
-#: src/window.ui:239
+#: src/window.ui:257 src/window.ui:265
+msgid "Add Server"
+msgstr "Добавить сервер"
+
+#: src/window.ui:289
+msgid "Import link"
+msgstr "Импорт ссылки"
+
+#: src/window.ui:301
+msgid "Server link (hysteria2://…)"
+msgstr "Ссылка на сервер (hysteria2://…)"
+
+#: src/window.ui:311
+msgid "Connection"
+msgstr "Подключение"
+
+#: src/window.ui:324
+msgid "Name"
+msgstr "Название"
+
+#: src/window.ui:330
+msgid "Host or IP address"
+msgstr "Хост или IP-адрес"
+
+#: src/window.ui:336
+msgid "Password / auth key"
+msgstr "Пароль / ключ аутентификации"
+
+#: src/window.ui:341
+msgid "Server port"
+msgstr "Порт сервера"
+
+#: src/window.ui:355
+msgid "API port"
+msgstr "Порт API"
+
+#: src/window.ui:373
+msgid "_Add Server"
+msgstr "_Добавить сервер"
+
+#: src/window.ui:437
+msgid "Server Config"
+msgstr "Конфигурация сервера"
+
+#: src/window.ui:472
+msgid ""
+"Connection settings in JSON format (hysteria2 client config). Changes apply "
+"to new connections."
+msgstr ""
+"Настройки подключения в формате JSON (конфиг клиента hysteria2). Изменения "
+"применятся к новым подключениям."
+
+#: src/window.ui:500
+msgid "_Save"
+msgstr "_Сохранить"
+
+#: src/window.ui:524
 msgid "_Settings"
 msgstr "_Настройки"
 
-#: src/window.ui:243
+#: src/window.ui:528
 msgid "_Keyboard Shortcuts"
 msgstr "_Комбинации клавиш"
 
-#: src/window.ui:247
+#: src/window.ui:532
 msgid "_About VPN"
 msgstr "_О приложении"
 
@@ -336,75 +388,63 @@ msgctxt "shortcut window"
 msgid "Quit"
 msgstr "Выход"
 
-#: src/window.py
-msgid "Server rejected the login. The password may be wrong, or the server has reached its connection limit (another client may already be using it)."
-msgstr "Сервер отклонил вход. Возможные причины: неверный пароль или достигнут лимит подключений на сервере (его уже использует другой клиент)."
+#~ msgid "VPN"
+#~ msgstr "Ы"
 
-#: src/window.py
-msgid "Server did not respond. Check the address and port, or try again later."
-msgstr "Сервер не отвечает. Проверьте адрес и порт или повторите позже."
+#~ msgid "vi"
+#~ msgstr "vi"
 
-#: src/window.py
-msgid "TLS connection failed. Try enabling \"insecure\" in the server config."
-msgstr "Ошибка TLS. Попробуйте включить «insecure» в конфигурации сервера."
+#~ msgid "translator-credits"
+#~ msgstr "vi"
 
-#: src/window.py
-msgid "Local proxy port is already in use by another application."
-msgstr "Локальный порт прокси уже занят другим приложением."
+#~ msgid "Paste a hysteria2:// link to fill the form"
+#~ msgstr "Вставьте ссылку hysteria2:// для заполнения формы"
 
-#: src/window.py src/window.ui src/connection.py
-msgid "Verbose connection logging"
-msgstr "Подробное журналирование подключения"
+#~ msgid "_Fill from link"
+#~ msgstr "_Заполнить из ссылки"
 
-#: src/window.py src/window.ui src/connection.py
-msgid ""
-"Log full hysteria client output (debug level) to a\n"
-"				log file under the app config directory."
-msgstr ""
-"Записывать полный вывод клиента hysteria (уровень debug)\n"
-"				в файл журнала в каталоге конфигурации приложения."
+#~ msgid "Hysteria2 server details"
+#~ msgstr "Параметры сервера Hysteria2"
 
-#: src/window.py src/window.ui src/connection.py
-msgid "Diagnostics"
-msgstr "Диагностика"
+#~ msgid "Authentication"
+#~ msgstr "Аутентификация"
 
-#: src/window.py src/window.ui src/connection.py
-msgid "Verbose logging"
-msgstr "Подробный журнал"
+#~ msgid "Username"
+#~ msgstr "Имя пользователя"
 
-#: src/window.py src/window.ui src/connection.py
-msgid "Log full connection details to a file. Applies to new connections"
-msgstr "Записывать подробности подключения в файл. Применяется к новым подключениям"
+#~ msgid "Delete server?"
+#~ msgstr "Удалить сервер?"
 
-#: src/window.py src/window.ui src/connection.py
-msgid "Open connection log"
-msgstr "Открыть журнал подключений"
+#, python-format
+#~ msgid "%s and its connection settings will be removed."
+#~ msgstr "%s и его настройки подключения будут удалены."
 
-#: src/window.py src/window.ui src/connection.py
-msgid "Open the log file"
-msgstr "Открыть файл журнала"
+#~ msgid "Cancel"
+#~ msgstr "Отмена"
 
-#: src/window.py src/window.ui src/connection.py
-msgid "Verbose logging enabled"
-msgstr "Подробный журнал включён"
+#~ msgid "Delete"
+#~ msgstr "Удалить"
 
-#: src/window.py src/window.ui src/connection.py
-msgid ""
-"The log file will be filled on the next connection.\n"
-"Path: %s"
-msgstr ""
-"Файл журнала будет заполнен при следующем подключении.\n"
-"Путь: %s"
+#~ msgid "Delete server"
+#~ msgstr "Удалить сервер"
 
-msgid "Use as system proxy"
-msgstr "Использовать как системный прокси"
+#~ msgid "Choose a server"
+#~ msgstr "Выбор сервера"
 
-#: src/window.ui
-msgid "Route desktop traffic through the tunnel while connected. Previous proxy settings are restored on disconnect"
-msgstr "Направлять трафик рабочей среды через туннель, пока есть подключение. Прежние настройки прокси будут восстановлены при отключении"
+#~ msgid "Client exited during startup"
+#~ msgstr "Клиент завершился во время запуска"
 
-msgid "Код"
-msgstr "Код"
+#~ msgid "Connect on startup"
+#~ msgstr "Подключаться при запуске"
 
-msgid "Перевод"
-msgstr "Перевод"
+#~ msgid "Automatically connect to the last server"
+#~ msgstr "Автоматически подключаться к последнему серверу"
+
+#~ msgid "Diagnostics"
+#~ msgstr "Диагностика"
+
+#~ msgid "Код"
+#~ msgstr "Код"
+
+#~ msgid "Перевод"
+#~ msgstr "Перевод"
