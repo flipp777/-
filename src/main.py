@@ -58,12 +58,9 @@ class VpnApplication(Adw.Application):
                                 application_icon='ru.dlos.Vpn',
                                 developer_name='Шурик',
                                 version='0.1.0',
-                                developers=['Шурик'],
                                 copyright='© 2026 Шурик, Балбес')
         about.add_credit_section(_('Код'), ['Шурик'])
         about.add_credit_section(_('Перевод'), ['Балбес'])
-        # Translators: Replace "translator-credits" with your name/username, and optionally an email or URL.
-        about.set_translator_credits(_('translator-credits'))
         about.present(self.props.active_window)
 
     def on_preferences_action(self, widget, _):
