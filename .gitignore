@@ -2,3 +2,4 @@ _build
 _flatpak_build
 .flatpak-builder
 __pycache__/
+__pycache__/

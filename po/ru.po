@@ -325,8 +325,8 @@ msgid "Quit"
 msgstr "Выход"
 
 #: src/window.py
-msgid "Authentication failed: wrong password, or this is not a Hysteria2 server."
-msgstr "Ошибка аутентификации: неверный пароль или это не сервер Hysteria2."
+msgid "Server rejected the login. The password may be wrong, or the server has reached its connection limit (another client may already be using it)."
+msgstr "Сервер отклонил вход. Возможные причины: неверный пароль или достигнут лимит подключений на сервере (его уже использует другой клиент)."
 
 #: src/window.py
 msgid "Server did not respond. Check the address and port, or try again later."

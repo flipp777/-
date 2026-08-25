@@ -1,14 +1,14 @@
 # SOME DESCRIPTIVE TITLE.
 # Copyright (C) YEAR THE PACKAGE'S COPYRIGHT HOLDER
-# This file is distributed under the same license as the vpn package.
+# This file is distributed under the same license as the PACKAGE package.
 # FIRST AUTHOR <EMAIL@ADDRESS>, YEAR.
 #
 #, fuzzy
 msgid ""
 msgstr ""
-"Project-Id-Version: vpn\n"
+"Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-24 21:41+0300\n"
+"POT-Creation-Date: 2026-08-25 11:07+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -253,42 +253,43 @@ msgid ""
 "Path: %s"
 msgstr ""
 
-#: src/window.py:404
+#: src/window.py:430
 msgid ""
-"Authentication failed: wrong password, or this is not a Hysteria2 server."
+"Server rejected the login. The password may be wrong, or the server has "
+"reached its connection limit (another client may already be using it)."
 msgstr ""
 
-#: src/window.py:407
+#: src/window.py:434
 msgid "Server did not respond. Check the address and port, or try again later."
 msgstr ""
 
-#: src/window.py:410
+#: src/window.py:437
 msgid "TLS connection failed. Try enabling \"insecure\" in the server config."
 msgstr ""
 
-#: src/window.py:413
+#: src/window.py:440
 msgid "Local proxy port is already in use by another application."
 msgstr ""
 
-#: src/window.py:416
+#: src/window.py:443
 msgid "Client exited during startup"
 msgstr ""
 
-#: src/window.py:425
+#: src/window.py:452
 #, python-format
 msgid "Could not reach %s"
 msgstr ""
 
-#: src/window.py:426
+#: src/window.py:453
 msgid "Server is unreachable"
 msgstr ""
 
-#: src/window.py:468
+#: src/window.py:495
 #, python-brace-format
 msgid "Connected — ↓ {down} ↑ {up}"
 msgstr ""
 
-#: src/window.py:475
+#: src/window.py:502
 msgid "OK"
 msgstr ""
 

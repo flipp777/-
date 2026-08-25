@@ -357,19 +357,40 @@ class VpnWindow(Adw.ApplicationWindow):
 
     # -- backend thread --------------------------------------------------------
 
+    AUTH_RETRY_DELAYS = (2, 4)  # seconds; server slot may free up shortly
+
     def _start_connection(self, server):
         """Runs in a worker thread: launch the hysteria client, then
-        verify the server's stats API is answering."""
-        tunnel = TunnelConnection(server)
-        try:
-            started = tunnel.start(timeout=8.0)
-            err = None if started else self._describe_startup_failure(tunnel)
-        except TunnelError as exc:
-            started = False
-            err = str(exc)
+        verify the server's stats API is answering. Auth rejections are
+        retried a couple of times — some servers briefly reject when
+        their connection limit is momentarily reached."""
+        started = False
+        err = None
+        tunnel = None
+        for attempt in range(len(self.AUTH_RETRY_DELAYS) + 1):
+            tunnel = TunnelConnection(server)
+            try:
+                started = tunnel.start(timeout=8.0)
+                err = None if started else self._describe_startup_failure(tunnel)
+            except TunnelError as exc:
+                started = False
+                err = str(exc)
+            if not started and attempt < len(self.AUTH_RETRY_DELAYS) \
+                    and self._is_auth_failure(err):
+                delay = self.AUTH_RETRY_DELAYS[attempt]
+                print(f'auth rejected, retrying in {delay}s '
+                      f'(attempt {attempt + 1})')
+                self._stop_connection()
+                import time as _time
+                _time.sleep(delay)
+                if self._state != 'connecting':
+                    return  # user cancelled while we waited
+                continue
+            break
 
         if not started:
-            tunnel.stop()
+            if tunnel is not None:
+                tunnel.stop()
             GLib.idle_add(self._finish_connect_check, server, False, err)
             return
 
@@ -386,6 +407,11 @@ class VpnWindow(Adw.ApplicationWindow):
         ok = client.check_alive()
         GLib.idle_add(self._finish_connect_check, server, True, None)
 
+    @staticmethod
+    def _is_auth_failure(err) -> bool:
+        """True when the startup error was an auth rejection (HTTP 40x)."""
+        return bool(err) and 'rejected the login' in err
+
     def _stop_connection(self):
         """Stop the tunnel process (worker-thread safe)."""
         tunnel = self._tunnel
@@ -401,8 +427,9 @@ class VpnWindow(Adw.ApplicationWindow):
         if 'authentication error' in lowered or 'status code: 404' in lowered \
                 or 'status code: 401' in lowered \
                 or 'status code: 403' in lowered:
-            return _('Authentication failed: wrong password, or this is '
-                     'not a Hysteria2 server.')
+            return _('Server rejected the login. The password may be wrong, '
+                     'or the server has reached its connection limit '
+                     '(another client may already be using it).')
         if 'no recent network activity' in lowered or 'timeout' in lowered:
             return _('Server did not respond. Check the address and port, '
                      'or try again later.')
