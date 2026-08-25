@@ -54,11 +54,12 @@ class VpnApplication(Adw.Application):
 
     def on_about_action(self, *args):
         """Callback for the app.about action."""
+        # No copyright/license/website fields — the legal section and the
+        # "Legal" button only appear when those are set.
         about = Adw.AboutDialog(application_name=_('Ы'),
                                 application_icon='ru.dlos.Vpn',
                                 developer_name='Шурик',
-                                version='0.1.0',
-                                copyright='© 2026 Шурик, Балбес')
+                                version='0.1.0')
         about.present(self.props.active_window)
 
     def on_preferences_action(self, widget, _):
