@@ -19,6 +19,7 @@ from .hysteria2_api import (
 )
 from .hysteria2_api.models import Server
 from .link_parser import LinkError, parse_hysteria2_link
+from .server_picker import ServerPickerDialog
 from .servers import (
     load_servers,
     remove_user_server,
