@@ -6,22 +6,23 @@
 
 import os
 import threading
+import uuid
 
 from gettext import gettext as _
 
 from gi.repository import Adw, Gdk, Gio, GLib, Gtk
 
-from .add_server import AddServerDialog
 from .connection import TunnelConnection, ConnectionError as TunnelError
 from .hysteria2_api import (
     Hysteria2Client,
     Hysteria2Error,
 )
-from .server_config_editor import ServerConfigDialog
-from .server_picker import ServerPickerDialog
+from .hysteria2_api.models import Server
+from .link_parser import LinkError, parse_hysteria2_link
 from .servers import (
     load_servers,
     remove_user_server,
+    save_user_server,
     get_selected_server_id,
     set_selected_server_id,
     get_verbose_logging,
@@ -50,6 +51,16 @@ class VpnWindow(Adw.ApplicationWindow):
     system_proxy_row = Gtk.Template.Child()
     open_log_row = Gtk.Template.Child()
     open_log_button = Gtk.Template.Child()
+
+    # add-server page widgets (in-window page, not a dialog)
+    link_row = Gtk.Template.Child()
+    import_button = Gtk.Template.Child()
+    name_row = Gtk.Template.Child()
+    host_row = Gtk.Template.Child()
+    password_row = Gtk.Template.Child()
+    server_port_row = Gtk.Template.Child()
+    port_row = Gtk.Template.Child()
+    add_button = Gtk.Template.Child()
 
     # per-state: power style class, status icon, status title, pill label+class
     STATES = {
@@ -98,6 +109,12 @@ class VpnWindow(Adw.ApplicationWindow):
             except Exception as exc:
                 print(f'proxy snapshot restore failed: {exc}')
         self.open_log_button.connect('clicked', self._on_open_log_clicked)
+
+        # Add-server page (in-window): link import + form.
+        self._link_info = None  # params captured from a hysteria2:// link
+        self.link_row.connect('changed', self._on_link_changed)
+        self.import_button.connect('clicked', self._on_import_clicked)
+        self.add_button.connect('clicked', self._on_add_server_confirm)
 
         # in-window settings action (menu -> Settings)
         action = Gio.SimpleAction.new('open-settings', None)
@@ -286,14 +303,71 @@ class VpnWindow(Adw.ApplicationWindow):
         if self._server is not None and self._server.id == server.id:
             self._select_fallback_server()
 
-    def _on_add_clicked(self, *_):
-        dlg = AddServerDialog()
-        dlg.connect('server-added', self._on_server_added_from_prefs)
-        dlg.present(self)
+    # -- add-server page (in-window) -------------------------------------------
 
-    def _on_server_added_from_prefs(self, _dlg, server):
+    def _on_add_clicked(self, *_):
+        """Open the add-server page inside the same window."""
+        self._link_info = None
+        self.nav_view.push_by_tag('add-server')
+
+    def _on_link_changed(self, row):
+        """Auto-fill as soon as a valid hysteria2:// link is pasted."""
+        text = row.get_text().strip()
+        if text.lower().startswith(('hysteria2://', 'hy2://')):
+            try:
+                self._apply_link(text)
+            except LinkError:
+                pass  # incomplete link still being typed — stay quiet
+
+    def _on_import_clicked(self, *_):
+        text = self.link_row.get_text().strip()
+        if not text:
+            return
+        try:
+            self._apply_link(text)
+        except LinkError as exc:
+            self.link_row.add_css_class('error')
+            self._show_error(_('Could not read the link'), str(exc))
+
+    def _apply_link(self, text):
+        info = parse_hysteria2_link(text)
+        self.link_row.remove_css_class('error')
+        if info['name']:
+            self.name_row.set_text(info['name'])
+        self.host_row.set_text(info['host'])
+        self.port_row.set_value(info['port'])
+        self.server_port_row.set_value(info['port'])
+        self.password_row.set_text(info['password'])
+        # Remember the link-only params (obfs / insecure / sni) so they are
+        # written into the server's JSON config when "Add" is pressed.
+        self._link_info = info
+        return info
+
+    def _on_add_server_confirm(self, *_):
+        if not self.host_row.get_text().strip():
+            self.host_row.add_css_class('error')
+            return
+        self.host_row.remove_css_class('error')
+        link = self._link_info or {}
+        server = Server(
+            id=f'user-{uuid.uuid4().hex[:8]}',
+            name=(self.name_row.get_text().strip()
+                  or self.host_row.get_text().strip()),
+            host=self.host_row.get_text().strip(),
+            username='',
+            password=self.password_row.get_text(),
+            api_port=int(self.port_row.get_value()),
+            socks_port=0,
+            server_port=int(self.server_port_row.get_value()),
+            sni=link.get('sni') or '',
+            insecure=bool(link.get('insecure')),
+            obfs=link.get('obfs') or '',
+            obfs_password=link.get('obfs_password') or '',
+        )
+        save_user_server(server)
         self._populate_prefs_servers()
         self._switch_to(server)
+        self.nav_view.pop_to_tag('main')
 
     def _on_remove_clicked(self, _btn, srv):
         remove_user_server(srv.id)
