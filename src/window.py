@@ -53,8 +53,8 @@ class VpnWindow(Adw.ApplicationWindow):
     open_log_button = Gtk.Template.Child()
 
     # add-server page widgets (in-window page, not a dialog)
+    link_card = Gtk.Template.Child()
     link_row = Gtk.Template.Child()
-    import_button = Gtk.Template.Child()
     name_row = Gtk.Template.Child()
     host_row = Gtk.Template.Child()
     password_row = Gtk.Template.Child()
@@ -113,7 +113,6 @@ class VpnWindow(Adw.ApplicationWindow):
         # Add-server page (in-window): link import + form.
         self._link_info = None  # params captured from a hysteria2:// link
         self.link_row.connect('changed', self._on_link_changed)
-        self.import_button.connect('clicked', self._on_import_clicked)
         self.add_button.connect('clicked', self._on_add_server_confirm)
 
         # in-window settings action (menu -> Settings)
@@ -318,16 +317,6 @@ class VpnWindow(Adw.ApplicationWindow):
                 self._apply_link(text)
             except LinkError:
                 pass  # incomplete link still being typed — stay quiet
-
-    def _on_import_clicked(self, *_):
-        text = self.link_row.get_text().strip()
-        if not text:
-            return
-        try:
-            self._apply_link(text)
-        except LinkError as exc:
-            self.link_row.add_css_class('error')
-            self._show_error(_('Could not read the link'), str(exc))
 
     def _apply_link(self, text):
         info = parse_hysteria2_link(text)

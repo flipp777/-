@@ -303,17 +303,15 @@
                               </object>
                             </child>
                             <child>
-                              <object class="AdwEntryRow" id="link_row">
-                                <property name="title" translatable="yes">Server link (hysteria2://…)</property>
-                                <property name="show-apply-button">false</property>
-                              </object>
-                            </child>
-                            <child>
-                              <object class="GtkButton" id="import_button">
-                                <property name="label" translatable="yes">_Fill from link</property>
-                                <property name="use-underline">true</property>
-                                <property name="halign">start</property>
-                                <property name="css-classes">flat</property>
+                              <object class="GtkListBox" id="link_card">
+                                <property name="selection-mode">none</property>
+                                <property name="css-classes">boxed-list</property>
+                                <child>
+                                  <object class="AdwEntryRow" id="link_row">
+                                    <property name="title" translatable="yes">Server link (hysteria2://…)</property>
+                                    <property name="show-apply-button">false</property>
+                                  </object>
+                                </child>
                               </object>
                             </child>
 
