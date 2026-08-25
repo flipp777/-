@@ -19,7 +19,6 @@ from .hysteria2_api import (
 )
 from .hysteria2_api.models import Server
 from .link_parser import LinkError, parse_hysteria2_link
-from .server_config_editor import ServerConfigDialog
 from .servers import (
     load_servers,
     remove_user_server,
@@ -63,6 +62,14 @@ class VpnWindow(Adw.ApplicationWindow):
     port_row = Gtk.Template.Child()
     add_button = Gtk.Template.Child()
     picker_servers_list = Gtk.Template.Child()
+
+    # server config editor page widgets
+    config_title_widget = Gtk.Template.Child()
+    config_delete_button = Gtk.Template.Child()
+    config_save_button = Gtk.Template.Child()
+    error_banner_bin = Gtk.Template.Child()
+    hint_label = Gtk.Template.Child()
+    config_view = Gtk.Template.Child()
 
     # per-state: power style class, status icon, status title, pill label+class
     STATES = {
@@ -116,6 +123,10 @@ class VpnWindow(Adw.ApplicationWindow):
         self._link_info = None  # params captured from a hysteria2:// link
         self.link_row.connect('changed', self._on_link_changed)
         self.add_button.connect('clicked', self._on_add_server_confirm)
+        # Server config editor page buttons.
+        self.config_save_button.connect('clicked', self._on_config_save_clicked)
+        self.config_delete_button.connect('clicked',
+                                          self._on_config_delete_clicked)
 
         # in-window settings action (menu -> Settings)
         action = Gio.SimpleAction.new('open-settings', None)
@@ -280,12 +291,75 @@ class VpnWindow(Adw.ApplicationWindow):
             pass
 
     def open_server_config(self, server):
-        """Open the JSON config editor for `server`."""
-        deletable = server.id.startswith('user-')
-        dlg = ServerConfigDialog(server, deletable=deletable)
-        dlg.connect('config-saved', self._on_config_saved)
-        dlg.connect('server-deleted', self._on_server_deleted_from_editor)
-        dlg.present(self)
+        """Open the JSON config editor page in the same window."""
+        from . import server_config
+        self._config_server = server
+        self.config_title_widget.set_title(server.name)
+        # Built-in servers cannot be deleted.
+        self.config_delete_button.set_visible(
+            server.id.startswith('user-'))
+        self._config_banner = None
+        self.error_banner_bin.set_child(None)
+        cfg = server_config.load_server_config(server)
+        buf = self.config_view.get_buffer()
+        buf.set_text(server_config.to_pretty_json(cfg))
+        if self.nav_view.get_visible_page().get_tag() != 'server-config':
+            self.nav_view.push_by_tag('server-config')
+
+    def _get_config_text(self):
+        buf = self.config_view.get_buffer()
+        start, end = buf.get_bounds()
+        return buf.get_text(start, end, True)
+
+    def _show_config_error(self, message):
+        if getattr(self, '_config_banner', None) is None:
+            banner = Adw.Banner(button_label=_('Revert'))
+            self.error_banner_bin.set_child(banner)
+            banner.connect('button-clicked', self._on_config_revert)
+            self._config_banner = banner
+        self._config_banner.set_title(message)
+        self._config_banner.set_revealed(True)
+
+    def _on_config_revert(self, *_):
+        from . import server_config
+        cfg = server_config.load_server_config(self._config_server)
+        buf = self.config_view.get_buffer()
+        buf.set_text(server_config.to_pretty_json(cfg))
+        if self._config_banner is not None:
+            self._config_banner.set_revealed(False)
+
+    def _on_config_save_clicked(self, *_):
+        from . import server_config
+        text = self._get_config_text()
+        try:
+            cfg = server_config.validate_config_json(text)
+        except ValueError as exc:
+            self._show_config_error(str(exc))
+            return
+        server_config.save_server_config(self._config_server.id, cfg)
+        if self._config_banner is not None:
+            self._config_banner.set_revealed(False)
+        self._on_config_saved(None, self._config_server)
+        self.nav_view.pop_to_tag('settings')
+
+    def _on_config_delete_clicked(self, *_):
+        confirm = Adw.AlertDialog(
+            title=_('Delete server?'),
+            body=_('%s and its connection settings will be removed.')
+                 % self._config_server.name,
+        )
+        confirm.add_response('cancel', _('Cancel'))
+        confirm.add_response('delete', _('Delete'))
+        confirm.set_response_appearance('delete',
+                                        Adw.ResponseAppearance.DESTRUCTIVE)
+
+        def on_response(_dlg, response):
+            if response == 'delete':
+                self._on_server_deleted_from_editor(None,
+                                                    self._config_server)
+                self.nav_view.pop_to_tag('settings')
+        confirm.connect('response', on_response)
+        confirm.present(self)
 
     def _on_config_saved(self, _dlg, server):
         # New config applies to future connections; reconnect if active.

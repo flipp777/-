@@ -2,7 +2,6 @@
 <gresources>
   <gresource prefix="/ru/dlos/Vpn">
     <file preprocess="xml-stripblanks">window.ui</file>
-    <file preprocess="xml-stripblanks">server_config_editor.ui</file>
     <file preprocess="xml-stripblanks">gtk/help-overlay.ui</file>
     <file>style.css</file>
   </gresource>
