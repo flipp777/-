@@ -240,15 +240,28 @@ class TunnelConnection:
 
         Only called after the process exited; reading from a live
         process's PIPE would block forever once the 64K buffer fills.
+        In verbose mode stderr goes to the log file instead of a pipe,
+        so fall back to reading the tail of that file.
         """
+        lines = []
         try:
             stderr = self._proc.stderr if self._proc else None
             if stderr and not stderr.closed:
                 data = stderr.read() or ''
-                self._log_tail = [
-                    line for line in data.splitlines() if line.strip()][-20:]
+                lines = [line for line in data.splitlines() if line.strip()]
         except Exception:
             pass
+        if not lines and self._stderr_fh is not None:
+            # Verbose mode: client output was written to the log file.
+            try:
+                self._stderr_fh.flush()
+                with open(get_log_path(), 'r', errors='replace') as fh:
+                    lines = [l for l in
+                             (fh.read() or '').splitlines() if l.strip()]
+            except Exception:
+                pass
+        if lines:
+            self._log_tail = lines[-20:]
 
     def stop(self):
         """Terminate the client process; safe to call repeatedly.

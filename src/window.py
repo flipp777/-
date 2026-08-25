@@ -653,9 +653,26 @@ class VpnWindow(Adw.ApplicationWindow):
         """Translate the client's log into a human-readable reason."""
         log = '\n'.join(tunnel.log_tail)
         lowered = log.lower()
-        if 'authentication error' in lowered or 'status code: 404' in lowered \
-                or 'status code: 401' in lowered \
-                or 'status code: 403' in lowered:
+        # Strip ANSI colour codes so pattern matching sees plain text.
+        import re
+        plain = re.sub(r'\x1b\[[0-9;]*m', '', log).lower()
+        if 'no such host' in plain or 'name or service not known' in plain \
+                or 'temporary failure in name resolution' in plain:
+            return _('Server address could not be resolved. Check the '
+                     'hostname for typos and your internet connection.')
+        if 'connection refused' in plain:
+            return _('Connection refused. The server may be offline, or the '
+                     'port in the server settings is wrong.')
+        if 'network is unreachable' in plain or 'no route to host' in plain \
+                or 'connect: network' in plain:
+            return _('Server unreachable: no network route to it. Check '
+                     'your internet connection.')
+        if 'i/o timeout' in plain or 'connection timed out' in plain \
+                or 'timeout exceeded' in plain:
+            return _('Server did not respond in time. It may be offline, '
+                     'blocked by your ISP, or the port may be wrong.')
+        if 'authentication error' in lowered or 'status code: 404' in plain \
+                or 'status code: 401' in plain or 'status code: 403' in plain:
             return _('Server rejected the login. The password may be wrong, '
                      'or the server has reached its connection limit '
                      '(another client may already be using it).')
@@ -668,8 +685,11 @@ class VpnWindow(Adw.ApplicationWindow):
         if 'bind' in lowered or 'address already in use' in lowered:
             return _('Local proxy port is already in use by another '
                      'application.')
-        detail = ('\n' + '\n'.join(tunnel.log_tail)) if tunnel.log_tail else ''
-        return _('Client exited during startup') + detail
+        if 'invalid config' in plain:
+            return _('Invalid server configuration. Check the server '
+                     'settings (JSON).')
+        return _('The VPN client exited unexpectedly during startup. '
+                 'Check verbose logging for details.')
 
     def _finish_connect_check(self, server, ok, err):
         if self._state != 'connecting':
