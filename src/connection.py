@@ -117,10 +117,15 @@ def build_client_config(server: Server, socks_port: int) -> dict:
 class TunnelConnection:
     """Owns the lifecycle of one running hysteria client process."""
 
+    @property
+    def stop_requested(self) -> bool:
+        return self._stop_requested
+
     def __init__(self, server: Server, socks_port: int = 1080):
         self._server = server
         self._socks_port = int(socks_port)
         self._proc: subprocess.Popen | None = None
+        self._stop_requested = False
         self._log_tail: list[str] = []
         self._logger = _Logger()
         self._stderr_fh = None  # raw stderr capture when logging verbose
@@ -183,6 +188,17 @@ class TunnelConnection:
         except OSError as exc:
             self._close_log()
             raise ConnectionError(f'failed to launch {binary}: {exc}') from exc
+        if self._stop_requested:
+            # stop() was called while we were launching: kill right away.
+            try:
+                self._proc.terminate()
+                self._proc.wait(timeout=3)
+            except Exception:
+                pass
+            self._proc = None
+            self._remove_config()
+            self._close_log()
+            return False
         return self._wait_ready(timeout)
 
     def _close_log(self):
@@ -199,6 +215,7 @@ class TunnelConnection:
 
         A misconfigured client exits within a second or two; a healthy
         one keeps running. Returns True if still alive after the wait.
+        Aborts as soon as stop() is requested.
         """
         import time
         proc = self._proc
@@ -206,11 +223,15 @@ class TunnelConnection:
             return False
         deadline = time.monotonic() + timeout
         while time.monotonic() < deadline:
+            if self._stop_requested:
+                return False
             rc = proc.poll()
             if rc is not None:
                 self._drain_log()
                 return False
             time.sleep(0.25)
+        if self._stop_requested:
+            return False
         self._drain_log()
         return True
 
@@ -225,7 +246,13 @@ class TunnelConnection:
             pass
 
     def stop(self):
-        """Terminate the client process; safe to call repeatedly."""
+        """Terminate the client process; safe to call repeatedly.
+
+        Also flags a start() still in progress: once the process appears
+        it is terminated immediately, so closing the app while connecting
+        never leaves an orphaned tunnel holding the ports.
+        """
+        self._stop_requested = True
         proc, self._proc = self._proc, None
         if proc is None:
             self._close_log()

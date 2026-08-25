@@ -116,9 +116,11 @@ class VpnWindow(Adw.ApplicationWindow):
         self.connect('close-request', self._on_close_request)
 
     def _on_close_request(self, *_):
-        # Tear the tunnel down when the window (and usually the app) closes.
-        threading.Thread(
-            target=self._stop_connection, daemon=True).start()
+        # Tear the tunnel down synchronously (terminate+wait is fast) so
+        # the ports are released before we go, then quit the process —
+        # otherwise GApplication lingers as a D-Bus service holding state.
+        self._stop_connection()
+        self.get_application().quit()
         return False
 
     # -- state ---------------------------------------------------------------
@@ -422,6 +424,12 @@ class VpnWindow(Adw.ApplicationWindow):
             if tunnel is not None:
                 tunnel.stop()
             GLib.idle_add(self._finish_connect_check, server, False, err)
+            return
+
+        if tunnel.stop_requested:
+            # App/window closed while we were connecting: tunnel already
+            # stopped by stop(); do not adopt it or touch the proxy.
+            GLib.idle_add(self._finish_connect_check, server, False, None)
             return
 
         self._tunnel = tunnel
