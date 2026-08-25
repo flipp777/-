@@ -506,10 +506,15 @@ class VpnWindow(Adw.ApplicationWindow):
                 self._server is not None and srv.id == self._server.id)
             row._server = srv
             row._check = check
-            # GtkListBoxRow.activated fires on a single click/Enter even
-            # with selection-mode none.
+            # Click path: the listbox 'row-activated' signal (wired in
+            # window.ui) fires on a real click; keep the per-row signal too
+            # for programmatic activation in tests.
             row.connect('activated', self._on_picker_row_activated)
             self.picker_servers_list.append(row)
+
+    def on_picker_row_activated(self, _list, row):
+        """GtkListBox::row-activated — fired by a real mouse/touch click."""
+        self._on_picker_row_activated(row)
 
     def _on_picker_row_activated(self, row):
         server = row._server
