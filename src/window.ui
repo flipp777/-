@@ -199,6 +199,13 @@
                               </object>
                             </child>
                             <child>
+                              <object class="AdwSwitchRow" id="system_proxy_row">
+                                <property name="title" translatable="yes">Use as system proxy</property>
+                                <property name="subtitle" translatable="yes">Route desktop traffic through the tunnel while connected. Previous proxy settings are restored on disconnect</property>
+                                <property name="active">true</property>
+                              </object>
+                            </child>
+                            <child>
                               <object class="GtkListBox" id="diagnostics_card">
                                 <property name="selection-mode">none</property>
                                 <property name="css-classes">boxed-list</property>

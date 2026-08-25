@@ -27,7 +27,10 @@ from .servers import (
     set_selected_server_id,
     get_verbose_logging,
     set_verbose_logging,
+    get_system_proxy,
+    set_system_proxy,
 )
+from . import system_proxy
 
 
 @Gtk.Template(resource_path='/ru/dlos/Vpn/window.ui')
@@ -46,6 +49,7 @@ class VpnWindow(Adw.ApplicationWindow):
     add_server_button = Gtk.Template.Child()
     auto_connect_row = Gtk.Template.Child()
     verbose_logging_row = Gtk.Template.Child()
+    system_proxy_row = Gtk.Template.Child()
     open_log_row = Gtk.Template.Child()
     open_log_button = Gtk.Template.Child()
 
@@ -86,6 +90,15 @@ class VpnWindow(Adw.ApplicationWindow):
         self.verbose_logging_row.set_active(get_verbose_logging())
         self.verbose_logging_row.connect(
             'notify::active', self._on_verbose_logging_toggled)
+        self.system_proxy_row.set_active(get_system_proxy())
+        self.system_proxy_row.connect(
+            'notify::active', self._on_system_proxy_toggled)
+        # If a previous session crashed with the proxy applied, restore now.
+        if system_proxy.has_snapshot():
+            try:
+                system_proxy.restore_proxy()
+            except Exception as exc:
+                print(f'proxy snapshot restore failed: {exc}')
         self.open_log_button.connect('clicked', self._on_open_log_clicked)
 
         # in-window settings action (menu -> Settings)
@@ -405,7 +418,28 @@ class VpnWindow(Adw.ApplicationWindow):
             timeout=4.0,
         )
         ok = client.check_alive()
+        GLib.idle_add(self._apply_system_proxy)
         GLib.idle_add(self._finish_connect_check, server, True, None)
+
+    def _on_system_proxy_toggled(self, row, _pspec):
+        set_system_proxy(row.get_active())
+
+    def _apply_system_proxy(self):
+        """Point GNOME at the tunnel (worker-thread safe; GSettings is)."""
+        if not get_system_proxy():
+            return
+        try:
+            system_proxy.apply_proxy(self._tunnel.socks_port)
+        except Exception as exc:
+            print(f'system proxy apply failed: {exc}')
+
+    def _revert_system_proxy(self):
+        if not system_proxy.has_snapshot():
+            return
+        try:
+            system_proxy.restore_proxy()
+        except Exception as exc:
+            print(f'system proxy restore failed: {exc}')
 
     @staticmethod
     def _is_auth_failure(err) -> bool:
@@ -418,6 +452,7 @@ class VpnWindow(Adw.ApplicationWindow):
         self._tunnel = None
         if tunnel is not None:
             tunnel.stop()
+            GLib.idle_add(self._revert_system_proxy)
 
     @staticmethod
     def _describe_startup_failure(tunnel) -> str:

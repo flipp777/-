@@ -9,7 +9,11 @@
         "--share=ipc",
         "--socket=fallback-x11",
         "--device=dri",
-        "--socket=wayland"
+        "--socket=wayland",
+        "--talk-name=org.gnome.SessionManager",
+        "--talk-name=ca.desrt.dconf",
+        "--talk-name=org.freedesktop.Flatpak",
+        "--own-name=ru.dlos.Vpn"
     ],
     "cleanup" : [
         "/include",

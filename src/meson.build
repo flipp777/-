@@ -37,6 +37,7 @@ vpn_sources = [
   'link_parser.py',
   'servers.py',
   'connection.py',
+  'system_proxy.py',
 ]
 install_data(vpn_sources, install_dir: moduledir)
 

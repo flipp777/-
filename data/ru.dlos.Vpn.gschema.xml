@@ -21,5 +21,14 @@
 				log file under the app config directory.
 			</description>
 		</key>
+		<key name="system-proxy" type="b">
+			<default>true</default>
+			<summary>Use as system proxy</summary>
+			<description>
+				When connected, point the GNOME system proxy at the
+				local tunnel listener; restore previous settings on
+				disconnect.
+			</description>
+		</key>
 	</schema>
 </schemalist>

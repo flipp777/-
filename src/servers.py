@@ -175,3 +175,11 @@ def get_verbose_logging() -> bool:
 
 def set_verbose_logging(enabled: bool):
     _settings().set_boolean('verbose-logging', enabled)
+
+
+def get_system_proxy() -> bool:
+    return _settings().get_boolean('system-proxy')
+
+
+def set_system_proxy(enabled: bool):
+    _settings().set_boolean('system-proxy', enabled)
