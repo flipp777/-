@@ -241,6 +241,7 @@ class VpnWindow(Adw.ApplicationWindow):
             tag.add_css_class('dim-label')
             row.add_suffix(tag)
         row._prefs_server = srv
+        row.set_activatable(True)
         # Clicking a row selects that server and opens its JSON config editor.
         edit_btn = Gtk.Button(
             icon_name='document-edit-symbolic',
@@ -492,8 +493,17 @@ class VpnWindow(Adw.ApplicationWindow):
 
     def on_server_row_clicked(self, *_):
         """Open the server picker page inside the same window."""
+        print('PICKER: main screen server row clicked', flush=True)
         self._populate_picker_servers()
         self.nav_view.push_by_tag('server-picker')
+        GLib.timeout_add(600, lambda: (
+            print('PICKER: visible page now =',
+                  self.nav_view.get_visible_page().get_tag(),
+                  '| rows in list =',
+                  len(list(self.picker_servers_list)),
+                  '| row activatable =',
+                  [r.get_activatable() for r in self.picker_servers_list],
+                  flush=True), False)[1])
 
     def _populate_picker_servers(self):
         for child in list(self.picker_servers_list):
@@ -506,6 +516,9 @@ class VpnWindow(Adw.ApplicationWindow):
                 self._server is not None and srv.id == self._server.id)
             row._server = srv
             row._check = check
+            # Adw.ActionRow inside a boxed list may come up non-activatable;
+            # force it so a real click fires 'activated' / 'row-activated'.
+            row.set_activatable(True)
             # Click path: the listbox 'row-activated' signal (wired in
             # window.ui) fires on a real click; keep the per-row signal too
             # for programmatic activation in tests.
@@ -514,10 +527,13 @@ class VpnWindow(Adw.ApplicationWindow):
 
     def on_picker_row_activated(self, _list, row):
         """GtkListBox::row-activated — fired by a real mouse/touch click."""
+        print('PICKER: listbox row-activated fired for',
+              getattr(row, '_server', None) and row._server.id, flush=True)
         self._on_picker_row_activated(row)
 
     def _on_picker_row_activated(self, row):
         server = row._server
+        print('PICKER: switching to', server.id, flush=True)
         # Tick immediately so the choice is visible before navigating back.
         for r in self.picker_servers_list:
             if getattr(r, '_check', None) is not None:
