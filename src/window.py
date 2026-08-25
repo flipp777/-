@@ -20,7 +20,6 @@ from .hysteria2_api import (
 from .server_config_editor import ServerConfigDialog
 from .server_picker import ServerPickerDialog
 from .servers import (
-    DEFAULT_SERVER,
     load_servers,
     remove_user_server,
     get_selected_server_id,
@@ -153,7 +152,10 @@ class VpnWindow(Adw.ApplicationWindow):
             pass
         desc = info['desc']
         if '%s' in desc:
-            desc = desc % self._server.name
+            if self._server is None:
+                desc = _('Add a server to get started')
+            else:
+                desc = desc % self._server.name
         self.status_page.set_description(desc)
         pill_ctx = self.connect_label_button.get_style_context()
         for c in ('pill-connect', 'pill-disconnect'):
@@ -194,7 +196,8 @@ class VpnWindow(Adw.ApplicationWindow):
         row = Adw.ActionRow(title=srv.name, subtitle=f'{srv.host}:{srv.api_port}')
         # Check mark showing the currently selected server.
         check = Gtk.Image(icon_name='object-select-symbolic')
-        check.set_visible(srv.id == self._server.id)
+        check.set_visible(
+            self._server is not None and srv.id == self._server.id)
         row.add_suffix(check)
         row._check = check
         if srv.id.startswith('user-'):
@@ -266,7 +269,7 @@ class VpnWindow(Adw.ApplicationWindow):
 
     def _on_config_saved(self, _dlg, server):
         # New config applies to future connections; reconnect if active.
-        if (self._server.id == server.id
+        if (self._server is not None and self._server.id == server.id
                 and self._state in ('connected', 'connecting')):
             threading.Thread(
                 target=self._reconnect_thread,
@@ -278,12 +281,8 @@ class VpnWindow(Adw.ApplicationWindow):
         remove_user_server(server.id)
         delete_server_config(server.id)
         self._populate_prefs_servers()
-        if self._server.id == server.id:
-            servers = load_servers()
-            wanted = get_selected_server_id()
-            fallback = next(
-                (s for s in servers if s.id == wanted), servers[0])
-            self._switch_to(fallback)
+        if self._server is not None and self._server.id == server.id:
+            self._select_fallback_server()
 
     def _on_add_clicked(self, *_):
         dlg = AddServerDialog()
@@ -297,15 +296,28 @@ class VpnWindow(Adw.ApplicationWindow):
     def _on_remove_clicked(self, _btn, srv):
         remove_user_server(srv.id)
         self._populate_prefs_servers()
-        if self._server.id == srv.id:
-            servers = load_servers()
-            wanted = get_selected_server_id()
-            fallback = next(
-                (s for s in servers if s.id == wanted), servers[0])
+        if self._server is not None and self._server.id == srv.id:
+            self._select_fallback_server()
+
+    def _select_fallback_server(self):
+        """After removing the active server, pick another one or clear."""
+        servers = load_servers()
+        wanted = get_selected_server_id()
+        fallback = next((s for s in servers if s.id == wanted), None)
+        if fallback is None and servers:
+            fallback = servers[0]
+        if fallback is not None:
             self._switch_to(fallback)
+        else:
+            self._server = None
+            set_selected_server_id('')
+            self.state = 'disconnected'
+            self._update_server_label()
+            self._apply_state_visuals()
 
     def _switch_to(self, server):
-        changed = server.id != self._server.id
+        changed = (self._server is None
+                   or server.id != self._server.id)
         self._server = server
         set_selected_server_id(server.id)
         self._update_server_label()
@@ -334,13 +346,17 @@ class VpnWindow(Adw.ApplicationWindow):
         pass
 
     def _restore_server(self):
-        """Pick the last selected server, or the default."""
+        """Pick the last selected server, or None when nothing is set."""
         wanted = get_selected_server_id()
         if wanted:
             for srv in load_servers():
                 if srv.id == wanted:
                     return srv
-        return DEFAULT_SERVER
+        servers = load_servers()
+        if servers:
+            return servers[0]
+        self._server = None
+        return None
 
     # -- UI callbacks ----------------------------------------------------------
 
@@ -349,8 +365,9 @@ class VpnWindow(Adw.ApplicationWindow):
             return  # debounce while a check is running
         if self._state == 'connected':
             self.state = 'disconnected'
-            self._stop_connection()
-        else:
+            threading.Thread(
+                target=self._stop_connection, daemon=True).start()
+        elif self._server is not None:
             self.state = 'connecting'
             threading.Thread(
                 target=self._start_connection,
@@ -366,7 +383,8 @@ class VpnWindow(Adw.ApplicationWindow):
         self._switch_to(server)
 
     def _update_server_label(self):
-        self.server_name.set_label(self._server.name)
+        self.server_name.set_label(
+            self._server.name if self._server else _('No server'))
 
     # -- backend thread --------------------------------------------------------
 

@@ -1,7 +1,7 @@
 # Copyright 2026 vi
 # SPDX-License-Identifier: GPL-3.0-or-later
 
-"""Server storage: built-in defaults + user servers persisted in GSettings."""
+"""Server storage: user servers persisted in GSettings."""
 
 import os
 import uuid
@@ -18,43 +18,10 @@ SERVERS_VARIANT_TYPE = 'a(ssssssiii)'
 # Old format without the server (tunnel) port, kept for migration.
 LEGACY_SERVERS_VARIANT_TYPE = 'a(ssssssii)'
 
-# Shipped defaults, always available.
-BUILTIN_SERVERS = [
-    Server(
-        id='us-aia',
-        name='Aia, United States',
-        host='us.example.net',
-        api_port=9999,
-        username='api',
-        password='changeme',
-    ),
-    Server(
-        id='de-fra',
-        name='Frankfurt, Germany',
-        host='de.example.net',
-        api_port=9999,
-        username='api',
-        password='changeme',
-    ),
-    Server(
-        id='jp-tyo',
-        name='Tokyo, Japan',
-        host='jp.example.net',
-        api_port=9999,
-        username='api',
-        password='changeme',
-    ),
-    Server(
-        id='nl-ams',
-        name='Amsterdam, Netherlands',
-        host='nl.example.net',
-        api_port=9999,
-        username='api',
-        password='changeme',
-    ),
-]
+# Shipped defaults: none — the user adds their own servers.
+BUILTIN_SERVERS = []
 
-DEFAULT_SERVER = BUILTIN_SERVERS[0]
+DEFAULT_SERVER = None
 
 
 def _settings():
