@@ -96,7 +96,15 @@ msgstr "vi"
 msgid "Add Server"
 msgstr "Добавить сервер"
 
-#. Button label (add-server dialog)
+#: src/window.py
+msgid "Add a server to get started"
+msgstr "Добавьте сервер, чтобы начать"
+
+#: src/window.py
+msgid "No server"
+msgstr "Нет сервера"
+
+#: src/window.py
 msgid "_Add Server"
 msgstr "_Добавить сервер"
 
