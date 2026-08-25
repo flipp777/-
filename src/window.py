@@ -19,7 +19,6 @@ from .hysteria2_api import (
 )
 from .hysteria2_api.models import Server
 from .link_parser import LinkError, parse_hysteria2_link
-from .server_picker import ServerPickerDialog
 from .servers import (
     load_servers,
     remove_user_server,
@@ -62,6 +61,7 @@ class VpnWindow(Adw.ApplicationWindow):
     server_port_row = Gtk.Template.Child()
     port_row = Gtk.Template.Child()
     add_button = Gtk.Template.Child()
+    picker_servers_list = Gtk.Template.Child()
 
     # per-state: power style class, status icon, status title, pill label+class
     STATES = {
@@ -441,12 +441,35 @@ class VpnWindow(Adw.ApplicationWindow):
                 daemon=True).start()
 
     def on_server_row_clicked(self, *_):
-        dlg = ServerPickerDialog(current=self._server)
-        dlg.connect('server-selected', self._on_server_selected)
-        dlg.present(self)
+        """Open the server picker page inside the same window."""
+        self._populate_picker_servers()
+        self.nav_view.push_by_tag('server-picker')
 
-    def _on_server_selected(self, _dlg, server):
-        self._switch_to(server)
+    def _populate_picker_servers(self):
+        for child in list(self.picker_servers_list):
+            self.picker_servers_list.remove(child)
+        for srv in load_servers():
+            row = Adw.ActionRow(title=srv.name, subtitle=srv.host)
+            check = Gtk.Image(icon_name='object-select-symbolic')
+            row.add_suffix(check)
+            check.set_visible(
+                self._server is not None and srv.id == self._server.id)
+            row._server = srv
+            row._check = check
+            # GtkListBoxRow.activated fires on a single click/Enter even
+            # with selection-mode none.
+            row.connect('activated', self._on_picker_row_activated)
+            self.picker_servers_list.append(row)
+
+    def _on_picker_row_activated(self, row):
+        server = row._server
+        # Tick immediately so the choice is visible before navigating back.
+        for r in self.picker_servers_list:
+            if getattr(r, '_check', None) is not None:
+                r._check.set_visible(r is row)
+        if self._server is None or server.id != self._server.id:
+            self._switch_to(server)
+        self.nav_view.pop_to_tag('main')
 
     def _update_server_label(self):
         self.server_name.set_label(

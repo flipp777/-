@@ -8,7 +8,6 @@ src/server_config_editor.py
 src/server_config_editor.ui
 src/connection.py
 src/link_parser.py
-src/server_picker.py
 src/window.py
 src/window.ui
 src/gtk/help-overlay.ui

@@ -30,7 +30,6 @@ vpn_sources = [
   '__init__.py',
   'main.py',
   'window.py',
-  'server_picker.py',
   'server_config.py',
   'server_config_editor.py',
   'link_parser.py',
