@@ -3,7 +3,7 @@
   <requires lib="gtk" version="4.0"/>
   <requires lib="Adw" version="1.0"/>
   <template class="VpnWindow" parent="AdwApplicationWindow">
-    <property name="title" translatable="yes">VPN</property>
+    <property name="title" translatable="yes">Ы</property>
     <property name="default-width">460</property>
     <property name="default-height">640</property>
     <property name="width-request">360</property>
@@ -14,14 +14,14 @@
         <child>
           <object class="AdwNavigationPage" id="main_page">
             <property name="tag">main</property>
-            <property name="title" translatable="yes">VPN</property>
+            <property name="title" translatable="yes">Ы</property>
             <child>
               <object class="AdwToolbarView">
                 <child type="top">
                   <object class="AdwHeaderBar">
                     <property name="title-widget">
                       <object class="AdwWindowTitle">
-                        <property name="title" translatable="yes">VPN</property>
+                        <property name="title" translatable="yes">Ы</property>
                       </object>
                     </property>
                     <child type="end">

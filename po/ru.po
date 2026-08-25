@@ -20,7 +20,7 @@ msgstr ""
 #: data/ru.dlos.Vpn.desktop.in:2 data/ru.dlos.Vpn.metainfo.xml.in:7
 #: src/main.py:57 src/window.ui:6 src/window.ui:17 src/window.ui:24
 msgid "VPN"
-msgstr "VPN"
+msgstr "Ы"
 
 #: data/ru.dlos.Vpn.desktop.in:3
 msgid "Connect to your Hysteria2 VPN servers"

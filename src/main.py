@@ -54,9 +54,9 @@ class VpnApplication(Adw.Application):
 
     def on_about_action(self, *args):
         """Callback for the app.about action."""
-        about = Adw.AboutDialog(application_name=_('VPN'),
+        about = Adw.AboutDialog(application_name=_('Ы'),
                                 application_icon='ru.dlos.Vpn',
-                                developer_name='vi',
+                                developer_name='Шурик',
                                 version='0.1.0',
                                 developers=['vi'],
                                 copyright='© 2026 vi')
