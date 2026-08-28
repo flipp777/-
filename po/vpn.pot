@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: PACKAGE VERSION\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-08-25 22:03+0300\n"
+"POT-Creation-Date: 2026-08-28 20:30+0300\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
@@ -111,7 +111,7 @@ msgstr ""
 msgid "Tap the button to connect to the VPN"
 msgstr ""
 
-#: src/window.py:84 src/window.py:201
+#: src/window.py:84 src/window.py:204
 msgid "Connecting…"
 msgstr ""
 
@@ -129,115 +129,115 @@ msgstr ""
 msgid "Protected via %s"
 msgstr ""
 
-#: src/window.py:190
+#: src/window.py:193
 msgid "Add a server to get started"
 msgstr ""
 
-#: src/window.py:198
+#: src/window.py:201
 msgid "Tap to Disconnect"
 msgstr ""
 
-#: src/window.py:204
+#: src/window.py:207
 msgid "Tap to Connect"
 msgstr ""
 
-#: src/window.py:242
+#: src/window.py:245
 msgid "Remove server"
 msgstr ""
 
-#: src/window.py:246
+#: src/window.py:249
 msgid "Built-in"
 msgstr ""
 
-#: src/window.py:256
+#: src/window.py:259
 msgid "Edit connection settings (JSON)"
 msgstr ""
 
-#: src/window.py:278
+#: src/window.py:281
 msgid "Verbose logging enabled"
 msgstr ""
 
-#: src/window.py:279
+#: src/window.py:282
 #, python-format
 msgid ""
 "The log file will be filled on the next connection.\n"
 "Path: %s"
 msgstr ""
 
-#: src/window.py:317
+#: src/window.py:320
 msgid "Revert"
 msgstr ""
 
-#: src/window.py:553
+#: src/window.py:556
 msgid "No server"
 msgstr ""
 
-#: src/window.py:661
+#: src/window.py:664
 msgid ""
 "Server address could not be resolved. Check the hostname for typos and your "
 "internet connection."
 msgstr ""
 
-#: src/window.py:664
+#: src/window.py:667
 msgid ""
 "Connection refused. The server may be offline, or the port in the server "
 "settings is wrong."
 msgstr ""
 
-#: src/window.py:668
+#: src/window.py:671
 msgid ""
 "Server unreachable: no network route to it. Check your internet connection."
 msgstr ""
 
-#: src/window.py:672
+#: src/window.py:675
 msgid ""
 "Server did not respond in time. It may be offline, blocked by your ISP, or "
 "the port may be wrong."
 msgstr ""
 
-#: src/window.py:676
+#: src/window.py:679
 msgid ""
 "Server rejected the login. The password may be wrong, or the server has "
 "reached its connection limit (another client may already be using it)."
 msgstr ""
 
-#: src/window.py:680
+#: src/window.py:683
 msgid "Server did not respond. Check the address and port, or try again later."
 msgstr ""
 
-#: src/window.py:683
+#: src/window.py:686
 msgid "TLS connection failed. Try enabling \"insecure\" in the server config."
 msgstr ""
 
-#: src/window.py:686
+#: src/window.py:689
 msgid "Local proxy port is already in use by another application."
 msgstr ""
 
-#: src/window.py:689
+#: src/window.py:692
 msgid "Invalid server configuration. Check the server settings (JSON)."
 msgstr ""
 
-#: src/window.py:691
+#: src/window.py:694
 msgid ""
 "The VPN client exited unexpectedly during startup. Check verbose logging for "
 "details."
 msgstr ""
 
-#: src/window.py:701
+#: src/window.py:704
 #, python-format
 msgid "Could not reach %s"
 msgstr ""
 
-#: src/window.py:702
+#: src/window.py:705
 msgid "Server is unreachable"
 msgstr ""
 
-#: src/window.py:744
+#: src/window.py:747
 #, python-brace-format
 msgid "Connected — ↓ {down} ↑ {up}"
 msgstr ""
 
-#: src/window.py:751
+#: src/window.py:754
 msgid "OK"
 msgstr ""
 
@@ -300,7 +300,7 @@ msgid "Import link"
 msgstr ""
 
 #: src/window.ui:301
-msgid "Server link (hysteria2://…)"
+msgid "Server link (hysteria2:// or hy2://)"
 msgstr ""
 
 #: src/window.ui:311

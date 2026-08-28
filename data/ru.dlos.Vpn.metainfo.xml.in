@@ -61,6 +61,13 @@
   </screenshots>
 
   <releases>
+    <release version="0.2.0" date="2026-08-28">
+      <description translate="no">
+        <ul>
+          <li>Support hy2:// links alongside hysteria2:// when importing servers</li>
+        </ul>
+      </description>
+    </release>
     <release version="0.1.0" date="2026-08-24">
       <description translate="no">
         <p>First release</p>

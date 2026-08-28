@@ -314,8 +314,8 @@ msgid "Import link"
 msgstr "Импорт ссылки"
 
 #: src/window.ui:301
-msgid "Server link (hysteria2://…)"
-msgstr "Ссылка на сервер (hysteria2://…)"
+msgid "Server link (hysteria2:// or hy2://)"
+msgstr "Ссылка на сервер (hysteria2:// или hy2://)"
 
 #: src/window.ui:311
 msgid "Connection"

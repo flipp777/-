@@ -298,7 +298,7 @@
                                 <property name="css-classes">boxed-list</property>
                                 <child>
                                   <object class="AdwEntryRow" id="link_row">
-                                    <property name="title" translatable="yes">Server link (hysteria2://…)</property>
+                                    <property name="title" translatable="yes">Server link (hysteria2:// or hy2://)</property>
                                     <property name="show-apply-button">false</property>
                                   </object>
                                 </child>
